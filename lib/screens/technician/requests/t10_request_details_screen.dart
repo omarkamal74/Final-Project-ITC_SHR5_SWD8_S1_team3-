@@ -1,13 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:final_project/chat_room_screen.dart';
+import 'package:final_project/screens/common/chat_room_screen.dart';
 import 'package:final_project/models/request_helpers.dart';
 import 'package:final_project/models/servicerequest_model.dart';
-import 'package:final_project/requests_service.dart';
+import 'package:final_project/services/requests_service.dart';
 import 'package:final_project/screens/technician/account/t24_account_screen.dart';
 import 'package:final_project/screens/technician/shared/tech_widgets.dart';
-import 'package:final_project/technican_messages.dart';
+import 'package:final_project/screens/technician/messages/technican_messages.dart';
 import 'package:final_project/theme/app_colors.dart';
 
 String _initial(String name) => name.isEmpty ? '؟' : name.substring(0, 1);

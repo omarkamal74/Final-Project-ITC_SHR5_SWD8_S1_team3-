@@ -1,6 +1,6 @@
-import 'package:final_project/client_register.dart';
-import 'package:final_project/login.dart';
-import 'package:final_project/technican_register.dart';
+import 'package:final_project/screens/client/register/client_register.dart';
+import 'package:final_project/screens/auth/login.dart';
+import 'package:final_project/screens/technician/register/technican_register.dart';
 import 'package:flutter/material.dart';
 
 class RolePage extends StatelessWidget {

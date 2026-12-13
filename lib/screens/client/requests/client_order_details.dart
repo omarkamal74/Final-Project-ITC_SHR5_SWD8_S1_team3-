@@ -1,10 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:final_project/Customs/common_widgets.dart';
-import 'package:final_project/chat_room_screen.dart';
+import 'package:final_project/widgets/common_widgets.dart';
+import 'package:final_project/screens/common/chat_room_screen.dart';
 import 'package:final_project/models/request_helpers.dart';
 import 'package:final_project/models/servicerequest_model.dart';
-import 'package:final_project/requests_service.dart';
-import 'package:final_project/technicains.dart';
+import 'package:final_project/services/requests_service.dart';
+import 'package:final_project/screens/client/technicians/technicains.dart';
 import 'package:flutter/material.dart';
 
 class ClientOrderDetails extends StatelessWidget {

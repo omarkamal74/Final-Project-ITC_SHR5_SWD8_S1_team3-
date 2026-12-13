@@ -1,12 +1,12 @@
-import 'package:final_project/Customs/common_widgets.dart';
-import 'package:final_project/Customs/custom_bottomNavigation.dart';
-import 'package:final_project/Customs/request_card.dart';
+import 'package:final_project/widgets/common_widgets.dart';
+import 'package:final_project/widgets/custom_bottomNavigation.dart';
+import 'package:final_project/widgets/request_card.dart';
 import 'package:final_project/cubit/stream_list_cubit.dart';
-import 'package:final_project/data_repository.dart';
+import 'package:final_project/repositories/data_repository.dart';
 import 'package:final_project/models/request_helpers.dart';
 import 'package:final_project/models/servicerequest_model.dart';
-import 'package:final_project/client_order_details.dart';
-import 'package:final_project/technicains.dart';
+import 'package:final_project/screens/client/requests/client_order_details.dart';
+import 'package:final_project/screens/client/technicians/technicains.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

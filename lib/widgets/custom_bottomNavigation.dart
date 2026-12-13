@@ -1,7 +1,7 @@
-import 'package:final_project/client_account.dart';
-import 'package:final_project/client_messeges.dart';
-import 'package:final_project/client_requstes.dart';
-import 'package:final_project/home.dart';
+import 'package:final_project/screens/client/account/client_account.dart';
+import 'package:final_project/screens/client/messages/client_messeges.dart';
+import 'package:final_project/screens/client/requests/client_requstes.dart';
+import 'package:final_project/screens/client/home/home.dart';
 import 'package:flutter/material.dart';
 
 class CustomBottomnavigation extends StatelessWidget {

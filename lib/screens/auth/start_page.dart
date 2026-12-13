@@ -1,7 +1,7 @@
 
-import 'package:final_project/login.dart';
+import 'package:final_project/screens/auth/login.dart';
 import 'package:flutter/material.dart';
-import 'role_page.dart';
+import 'package:final_project/screens/auth/role_page.dart';
 
 class StartPage extends StatelessWidget {
   const StartPage({super.key});

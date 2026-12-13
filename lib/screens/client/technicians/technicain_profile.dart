@@ -1,5 +1,5 @@
 import 'package:final_project/models/technician_model.dart';
-import 'package:final_project/request_service.dart';
+import 'package:final_project/screens/client/requests/request_service.dart';
 import 'package:flutter/material.dart';
 
 class TechnicainProfile extends StatelessWidget{

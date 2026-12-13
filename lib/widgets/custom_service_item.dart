@@ -1,6 +1,6 @@
 import 'package:final_project/cubit/governorate_cubit.dart';
 import 'package:final_project/cubit/governorate_state.dart';
-import 'package:final_project/technicains.dart';
+import 'package:final_project/screens/client/technicians/technicains.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

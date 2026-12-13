@@ -1,9 +1,9 @@
-import 'package:final_project/Customs/custom_textfield.dart';
-import 'package:final_project/Customs/tab_item.dart';
+import 'package:final_project/widgets/custom_textfield.dart';
+import 'package:final_project/widgets/tab_item.dart';
 import 'package:final_project/cubit/governorate_cubit.dart';
 import 'package:final_project/cubit/governorate_state.dart';
-import 'package:final_project/request_service.dart';
-import 'package:final_project/technicain_profile.dart';
+import 'package:final_project/screens/client/requests/request_service.dart';
+import 'package:final_project/screens/client/technicians/technicain_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

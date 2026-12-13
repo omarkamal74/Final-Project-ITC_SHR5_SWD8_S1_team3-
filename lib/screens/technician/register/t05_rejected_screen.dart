@@ -1,10 +1,10 @@
-import 'package:final_project/login.dart';
+import 'package:final_project/screens/auth/login.dart';
 import 'package:flutter/material.dart';
-import '../../../theme/app_colors.dart';
+import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/screens/technician/shared/tech_models.dart';
 import 'package:final_project/screens/technician/shared/tech_review_service.dart';
 import 'package:final_project/screens/technician/shared/tech_widgets.dart';
-import 'package:final_project/technican_register.dart';
+import 'package:final_project/screens/technician/register/technican_register.dart';
 
 class TechRejectedScreen extends StatelessWidget {
   final TechRegisterData? data;

@@ -1,7 +1,7 @@
-import 'package:final_project/Customs/common_widgets.dart';
+import 'package:final_project/widgets/common_widgets.dart';
 import 'package:final_project/cubit/stream_list_cubit.dart';
 import 'package:final_project/models/chat_model.dart';
-import 'package:final_project/chat_room_screen.dart';
+import 'package:final_project/screens/common/chat_room_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

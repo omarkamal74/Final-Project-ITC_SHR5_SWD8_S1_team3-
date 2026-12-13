@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../../theme/app_colors.dart';
-import '../shared/tech_models.dart';
-import '../shared/tech_widgets.dart';
-import 't02_terms_screen.dart';
-import 't04_pending_screen.dart';
+import 'package:final_project/theme/app_colors.dart';
+import 'package:final_project/screens/technician/shared/tech_models.dart';
+import 'package:final_project/screens/technician/shared/tech_widgets.dart';
+import 'package:final_project/screens/technician/register/t02_terms_screen.dart';
+import 'package:final_project/screens/technician/register/t04_pending_screen.dart';
 
 // ==========================================================
 // T01 - إنشاء حساب فني (فاضي)

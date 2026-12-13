@@ -3,9 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/screens/technician/shared/tech_widgets.dart'
     show TechBottomNav;
-import 'package:final_project/start_page.dart';
-import 'package:final_project/technican_messages.dart';
-import 'package:final_project/technican_requstes.dart';
+import 'package:final_project/screens/auth/start_page.dart';
+import 'package:final_project/screens/technician/messages/technican_messages.dart';
+import 'package:final_project/screens/technician/requests/technican_requstes.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/screens/technician/account/t02_terms_screen.dart';
 import 'package:final_project/screens/technician/account/t26_support_sheet.dart';

@@ -4,7 +4,7 @@ import 'package:final_project/models/technician_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'governorate_state.dart';
+import 'package:final_project/cubit/governorate_state.dart';
 
 class GovernorateCubit extends Cubit<GovernorateState> {
   GovernorateCubit() : super(GovernorateInitialState());

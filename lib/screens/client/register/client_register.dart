@@ -1,16 +1,16 @@
-import 'package:final_project/Authmanagement.dart';
-import 'package:final_project/Customs/custom_select_photo.dart';
-import 'package:final_project/Customs/custom_textfield.dart';
-import 'package:final_project/Customs/custom_dropdown.dart';
+import 'package:final_project/services/Authmanagement.dart';
+import 'package:final_project/widgets/custom_select_photo.dart';
+import 'package:final_project/widgets/custom_textfield.dart';
+import 'package:final_project/widgets/custom_dropdown.dart';
 import 'package:final_project/cubit/governorate_cubit.dart';
 import 'package:final_project/cubit/governorate_state.dart';
-import 'package:final_project/home.dart';
-import 'package:final_project/login.dart';
-import 'package:final_project/technican_register.dart';
+import 'package:final_project/screens/client/home/home.dart';
+import 'package:final_project/screens/auth/login.dart';
+import 'package:final_project/screens/technician/register/technican_register.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'order_details_flow.dart';
+import 'package:final_project/screens/client/requests/order_details_flow.dart';
 
 class ClientRegister extends StatelessWidget{
   final name_controller = TextEditingController();

@@ -1,6 +1,6 @@
-import 'package:final_project/Authmanagement.dart';
-import 'package:final_project/Customs/custom_textfield.dart';
-import 'package:final_project/login.dart';
+import 'package:final_project/services/Authmanagement.dart';
+import 'package:final_project/widgets/custom_textfield.dart';
+import 'package:final_project/screens/auth/login.dart';
 import 'package:flutter/material.dart';
 
 class ResetPassword extends StatelessWidget{

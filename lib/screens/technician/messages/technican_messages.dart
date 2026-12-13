@@ -1,10 +1,10 @@
-import 'package:final_project/Customs/chats_list.dart';
-import 'package:final_project/Customs/common_widgets.dart';
+import 'package:final_project/widgets/chats_list.dart';
+import 'package:final_project/widgets/common_widgets.dart';
 import 'package:final_project/cubit/stream_list_cubit.dart';
-import 'package:final_project/data_repository.dart';
+import 'package:final_project/repositories/data_repository.dart';
 import 'package:final_project/models/chat_model.dart';
 import 'package:final_project/screens/technician/shared/tech_widgets.dart' show TechBottomNav;
-import 'package:final_project/technican_requstes.dart';
+import 'package:final_project/screens/technician/requests/technican_requstes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:final_project/screens/technician/account/t24_account_screen.dart';

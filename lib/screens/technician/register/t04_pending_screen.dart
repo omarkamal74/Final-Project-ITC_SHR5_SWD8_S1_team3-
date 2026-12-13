@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'package:final_project/login.dart';
+import 'package:final_project/screens/auth/login.dart';
 import 'package:flutter/material.dart';
-import '../../../theme/app_colors.dart';
-import 'package:final_project/technican_requstes.dart';
+import 'package:final_project/theme/app_colors.dart';
+import 'package:final_project/screens/technician/requests/technican_requstes.dart';
 import 'package:final_project/screens/technician/shared/tech_review_service.dart';
 import 'package:final_project/screens/technician/shared/tech_widgets.dart';
-import 't05_rejected_screen.dart';
+import 'package:final_project/screens/technician/register/t05_rejected_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:final_project/screens/technician/register/t08_notifications_permission.dart';

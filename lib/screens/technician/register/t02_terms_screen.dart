@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../theme/app_colors.dart';
-import '../shared/tech_widgets.dart';
+import 'package:final_project/theme/app_colors.dart';
+import 'package:final_project/screens/technician/shared/tech_widgets.dart';
 
 
 class TechTermsScreen extends StatelessWidget {

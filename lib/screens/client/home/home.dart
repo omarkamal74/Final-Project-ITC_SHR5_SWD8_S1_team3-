@@ -1,13 +1,13 @@
-import 'package:final_project/Customs/custom_bottomNavigation.dart';
-import 'package:final_project/Customs/custom_service_item.dart';
+import 'package:final_project/widgets/custom_bottomNavigation.dart';
+import 'package:final_project/widgets/custom_service_item.dart';
 import 'package:final_project/cubit/governorate_cubit.dart';
 import 'package:final_project/cubit/governorate_state.dart';
-import 'package:final_project/technicain_profile.dart';
-import 'package:final_project/technicains.dart';
+import 'package:final_project/screens/client/technicians/technicain_profile.dart';
+import 'package:final_project/screens/client/technicians/technicains.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:final_project/notification_screen.dart';
+import 'package:final_project/screens/common/notification_screen.dart';
 
 class Home extends StatelessWidget {
   Home({super.key});

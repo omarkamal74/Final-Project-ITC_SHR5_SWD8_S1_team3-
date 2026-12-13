@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/governorate_cubit.dart';
-import '../cubit/governorate_state.dart';
+import 'package:final_project/cubit/governorate_cubit.dart';
+import 'package:final_project/cubit/governorate_state.dart';
 
 class Specializationitem extends StatelessWidget {
   final String name;

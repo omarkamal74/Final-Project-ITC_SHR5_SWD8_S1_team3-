@@ -1,14 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:final_project/Customs/custom_dropdown.dart';
-import 'package:final_project/Customs/custom_textfield.dart';
+import 'package:final_project/widgets/custom_dropdown.dart';
+import 'package:final_project/widgets/custom_textfield.dart';
 import 'package:final_project/cubit/governorate_cubit.dart';
 import 'package:final_project/cubit/governorate_state.dart';
-import 'package:final_project/firebasemanagement.dart';
+import 'package:final_project/services/firebasemanagement.dart';
 import 'package:final_project/models/servicerequest_model.dart';
 import 'package:final_project/models/technician_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:final_project/client_order_details.dart';
+import 'package:final_project/screens/client/requests/client_order_details.dart';
 
 class RequestService extends StatelessWidget {
   final TechnicianModel technician;

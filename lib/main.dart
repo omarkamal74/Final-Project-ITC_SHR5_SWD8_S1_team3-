@@ -1,8 +1,8 @@
-import 'package:final_project/moving_dots.dart';
-import 'package:final_project/start_page.dart';
+import 'package:final_project/widgets/moving_dots.dart';
+import 'package:final_project/screens/auth/start_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'firebase_options.dart';
+import 'package:final_project/firebase_options.dart';
 import 'package:final_project/cubit/governorate_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
