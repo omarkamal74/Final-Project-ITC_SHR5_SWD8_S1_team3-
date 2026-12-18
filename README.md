@@ -5,10 +5,6 @@
 # Eslahak | إصلاحك
 **تطبيق حجز خدمات الصيانة المنزلية وربط العملاء بالفنيين في مصر**
 
-تطبيق موبايل بواجهتين مترابطتين (**عميل** و **فني**) مبني بـ **Flutter** و **Firebase** باللغة العربية (`RTL`). بيحل مشكلة عشوائية اختيار الفنيين وعدم وضوح الأسعار والمواعيد، من خلال اتفاق رسمي داخل التطبيق قبل الزيارة، ومتابعة لحظية لحالة الطلب لحد التسليم والتقييم.
-
-<br />
-
 [![Flutter](https://img.shields.io/badge/Flutter-Dart-195B66?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-236E7A?style=flat-square&logo=firebase&logoColor=white)](https://firebase.google.com)
 [![Cubit](https://img.shields.io/badge/State-flutter__bloc%20(Cubit)-2E8290?style=flat-square&logo=dart&logoColor=white)](https://pub.dev/packages/flutter_bloc)
@@ -17,89 +13,141 @@
 
 <br />
 
-[**تصميم Figma (55 شاشة)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**فيديو العرض التجريبي (Demo)**](https://drive.google.com/drive/folders/1sqIpnnuZLJTqIs5xCubtdLazZexWjyM?usp=sharing) &nbsp;|&nbsp; [**المستودع البرمجي (Repo)**](https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-)
+[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](https://drive.google.com/drive/folders/1sqIpnnuZLJTqIs5xCubtdLazZexWjyM?usp=sharing) &nbsp;|&nbsp; [**GitHub Repository**](https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-)
 
 </div>
 
 ---
 
-## فريق العمل (Team 3 — DEPI Round 5)
+## Chapter 1: Introduction
 
-**البرنامج:** مبادرة رواد مصر الرقمية (DEPI - Round 5) • **التنفيذ:** كلية تكنولوجيا المعلومات (ITC) • **الإشراف:** م. سلمى يحيى (`Eng. Salma Yehia`) • **المجموعة:** `SHR5_SWD8_S1`
+* **Program:** DEPI Round 5 — Cross-Platform Mobile App Development
+* **Executed By:** ITC (Information Technology College)
+* **Supervisor:** Eng. Salma Yehia
+* **Group / Date:** `SHR5_SWD8_S1` Team 3 — December 2026[cite: 1, 3]
 
-| # | الاسم | الدور والمسؤولية | الشاشات المنفذة | التواصل |
+### 1.1 About This Document
+توثيق مشروع تخرج **إصلاحك (Eslahak)** من الفكرة والتحليل والتصميم حتى التنفيذ والاختبار وخطة التطوير[cite: 3].
+
+### 1.2 The Team
+
+| # | Name | Role | Screens | Email |
 | :---: | :--- | :--- | :---: | :--- |
-| **1** | **عمر كمال عبد الحميد** | **Team Leader** — Lists & Account Screens | `C20–C29`, `T22–T23` (12) | [Email](mailto:omar.kamal7420@gmail.com) |
-| **2** | **نور السيد مصلح** | Design System & Final Integration | `C01–C06`, `T24–T26` (9) | [Email](mailto:nourelsayedalomda@gmail.com) |
-| **3** | **عهد السيد محمود** | Order Details & Tracking | `C07–C19` (13) | [Email](mailto:ahdelsaid12@gmail.com) |
-| **4** | **محمد عطية محمد** | Technician Onboarding & Requests | `T01–T12` (12) | [Email](mailto:mohamedserad4@gmail.com) |
-| **5** | **أحمد أسامة صبري** | Agreement & Job Execution | `T13–T21` (9) | [Email](mailto:ahmedosama20509@gmail.com) |
+| 1 | **Omar Kamal Abdelhamid** | Team Leader — Lists & Account Screens | `C20–C29`, `T22–T23` (12) | `omar.kamal7420@gmail.com` |
+| 2 | **Nour Elsayed Mosleh** | Design System & Final Integration | `C01–C06`, `T24–T26` (9) | `nourelsayedalomda@gmail.com` |
+| 3 | **Ahd Elsaid Mahmoud** | Order Details & Tracking | `C07–C19` (13) | `ahdelsaid12@gmail.com` |
+| 4 | **Mohamed Attia Mohamed** | Technician Onboarding & Requests | `T01–T12` (12) | `mohamedserad4@gmail.com` |
+| 5 | **Ahmed Osama Sabry** | Agreement & Job Execution | `T13–T21` (9) | `ahmedosama20509@gmail.com`[cite: 3, 14] |
+
+### 1.3 Abstract
+تطبيق عربي (`RTL`) بواجهتين (**عميل** و **فني**) مبني بـ **Flutter** و **Firebase** و **Cubit**، يربط العملاء بفنيي الصيانة في مصر مع اتفاق واضح على السعر والموعد قبل الزيارة، وتتبع لحظي للطلب، وتصميم **55 شاشة** على Figma (29 للعميل، 26 للفني)[cite: 3, 5, 6, 11].
 
 ---
 
-## فكرة التطبيق بإيجاز (What Eslahak Does)
+## Chapter 2: Project Idea
 
-| العنصر | التفاصيل |
+### 2.1 Problem Statement
+اعتماد عشوائي على المعارف، سعر وموعد غير واضحين قبل الزيارة، غياب سجل للاتفاق أو تتبع الطلب، ومشاركة العنوان مبكراً[cite: 4].
+
+### 2.2 Project Objectives
+
+| # | Objective |
+| :---: | :--- |
+| 01 | تجربة واحدة بواجهتين مترابطتين: عميل وفني[cite: 4]. |
+| 02 | بحث واختيار الفني حسب التخصص، المنطقة، التقييم، والسعر[cite: 4]. |
+| 03 | تثبيت السعر والموعد عبر اتفاق يوافق عليه الطرفان[cite: 4]. |
+| 04 | حماية المستخدمين بمراجعة حسابات الفنيين وإخفاء العنوان حتى القبول[cite: 4, 6]. |
+
+### 2.3 Proposed Solution
+**Request** (وصف المشكلة) ➔ **Agree** (محادثة واعتماد السعر والوقت) ➔ **Follow** (تتبع الحالة) ➔ **Rate** (تأكيد ومراجعة)[cite: 4, 6, 9].
+
+---
+
+## Chapter 3: Analysis
+
+### 3.1 Functional Requirements
+
+| ID | Requirement |
 | :--- | :--- |
-| **المشكلة** | الاعتماد على المعارف في إيجاد فني، غياب التسعير المسبق، عدم وجود تتبع للطلب، ومشاركة عنوان العميل مبكراً. |
-| **الحل** | منصة واحدة تجمع **8 تخصصات صيانة** across **27 محافظة**؛ العميل يختار الفني الأنسب، يتفق معه على السعر والموعد رسمياً داخل التطبيق، ويتابع التنفيذ خطوة بخطوة. |
-| **الأمان والثقة** | مراجعة بيانات وبطاقة الفني قبل تفعيل حسابه، وإخفاء العنوان التفصيلي للعميل تماماً حتى يوافق الفني على الطلب. |
-| **حجم المشروع** | **55 شاشة** مصممة على Figma (29 للعميل و 26 للفني) + كود موحد لـ Android و iOS + اجتياز **15/15** سيناريو اختبار. |
+| `FR-01` | تسجيل ودخول العميل بالبريد أو Google واستعادة كلمة المرور |
+| `FR-02` | تسجيل الفني بالبيانات، التخصص، السعر، المدن، وصور البطاقة |
+| `FR-03` | مراجعة حساب الفني (`pending` / `accepted` / `rejected` مع السبب) |
+| `FR-04` | تصفح وبحث الفنيين حسب الخدمة والمنطقة والفرز بالأقل سعراً |
+| `FR-05` | عرض ملف الفني والتقييمات ومراجعات العملاء |
+| `FR-06` | إرسال طلب خدمة مع الوصف، العنوان، والموعد |
+| `FR-07` | قبول أو رفض الطلب من الفني |
+| `FR-08` | محادثة فورية داخل التطبيق بعد القبول |
+| `FR-09` | اقتراح السعر والمدة والموعد وموافقة العميل أو رفضه |
+| `FR-10` | تتبع حالة الطلب حتى الإتمام |
+| `FR-11` | تأكيد الإتمام وتقييم الفني |
+| `FR-12` | إشعارات داخلية، إلغاء، إتاحة الفني، ودعم فني[cite: 6] |
 
----
+### 3.2 Non-Functional Requirements
 
-## المميزات الأساسية (Core Features)
-
-| الطرف | أبرز المميزات المنفذة |
-| :--- | :--- |
-| **العميل (Customer)** | • تسجيل الدخول بالبريد الإلكتروني أو **Google Sign-In**.<br>• تصفح الفنيين في 8 أقسام (تكييف، سباكة، كهرباء، نجارة، نقاشة، أجهزة منزلية، تنظيف، خدمات أخرى).<br>• فلترة حسب المحافظة/المدينة والترتيب حسب أقل سعر.<br>• إرسال طلب مع وصف المشكلة وصور اختيارية وتحديد الموعد.<br>• محادثة فورية مع الفني، اعتماد عرض السعر والوقت، وتقييم الخدمة بعد الانتهاء. |
-| **الفني (Technician)** | • تسجيل حساب جديد مع رفع بيانات التخصص وصورة البطاقة الشخصية (وجه وظهر).<br>• شاشة حالة الحساب (`قيد المراجعة` / `مرفوض مع السبب وإمكانية التعديل` / `مقبول`).<br>• استقبال الطلبات وقبولها أو رفضها مع ذكر السبب.<br>• إرسال مقترح اتفاق (السعر النهائي + مدة العمل + الموعد) وتحديث مراحل التنفيذ.<br>• لوحة تحكم لحالة التواجد (`متاح / غير متاح`)، الأرباح، وعدد الطلبات المكتملة. |
-| **المراجعة والدعم** | • مراجعة حسابات الفنيين الجدد قبل ظهورهم للعملاء.<br>• نظام إشعارات لحظي لكل تحديث في الطلب + نموذج للإبلاغ عن المشكلات والدعم الفني. |
-
----
-
-## دورة حياة الطلب (Order Lifecycle)
-
-| الحالة (`Status`) | ماذا يحدث في النظام؟ | الخطوة التالية |
+| ID | Category | Requirement |
 | :--- | :--- | :--- |
-| **`pending`** | أرسل العميل الطلب وفي انتظار رد الفني (العنوان التفصيلي مخفي). | قبول أو رفض الفني |
-| **`accepted`** | وافق الفني، فُتحت المحادثة الفورية، وظهر له العنوان الكامل. | إرسال الفني عرض السعر والموعد |
-| **`proposed`** | أرسل الفني مقترح السعر والمدة وموعد الزيارة. | موافقة أو رفض العميل |
-| **`on_the_way`** | تم تثبيت الاتفاق والفني في طريقه لموقع العميل. | إنهاء الفني للعمل |
-| **`tech_done`** | أبلغ الفني عبر التطبيق بانتهاء الخدمة. | تأكيد العميل للاستلام |
-| **`completed / rated`** | أكد العميل الإتمام وأضاف تقييمه (يتحدث متوسط تقييم الفني تلقائياً). | إغلاق الطلب |
-| **`declined / cancelled`** | رفض الفني الطلب أو ألغاه العميل قبل البدء. | إغلاق الطلب |
+| `NFR-01` | Usability | واجهة عربية `RTL` بألوان واضحة للحالات |
+| `NFR-02` | Consistency | نظام تصميم موحد (ألوان، خط Cairo، مسافات، أيقونات) |
+| `NFR-03` | Privacy | إظهار العنوان الكامل للفني بعد القبول فقط |
+| `NFR-04` | Trust | مراجعة هوية الفني قبل ظهوره للعملاء |
+| `NFR-05` | Portability | كود Flutter واحد لـ Android و iOS |
+| `NFR-06` | Maintainability | ترقيم `C01–C29` و `T01–T26` بمكونات قابلة لإعادة الاستخدام[cite: 6] |
+
+### 3.3 & 3.4 Diagrams
+* **Use Case Diagram (Page 7):** `assets/booklet/use-case.png`[cite: 7]
+* **Firestore Data Model (Page 8):** `assets/booklet/data-model.png` — Collections: `users`, `technicians`, `Requests`, `Counters` (Transaction), `chats`, `support_messages`[cite: 8].
 
 ---
 
-## التقنيات والمعمارية (Tech Stack & Architecture)
+## Chapter 4: Design
 
-### الأدوات والمكتبات
-| التصنيف | التقنيات المستخدمة |
+### 4.1 Architecture & Design System
+* **Colors:** Primary `#195B66` • Background `#F6F9F9` • Text `#16262D`[cite: 11, 16]
+* **Typography & Icons:** خط **Cairo** • أيقونات **Tabler Icons** • تخطيط **RTL**[cite: 5, 11, 16]
+* **Layers:** `Presentation` (Screens/Widgets) ➔ `State` (`GovernorateCubit`, `StreamListCubit`) ➔ `Services & Repository` (`Authmanagement`, `Firebasemanagement`, `RequestsService`, `DataRepository`) ➔ `Firebase` (Auth, Google Sign-In, Cloud Firestore)[cite: 9, 16].
+
+### 4.2 Order Status Model
+
+| Status | Meaning | Next Step |
+| :--- | :--- | :--- |
+| `pending` | Request sent | Accept or decline |
+| `accepted` | Technician accepted; chat open | Technician sends a proposal |
+| `proposed` | Price and time proposed | Customer approves or rejects |
+| `on_the_way` | Approved; technician coming | Technician finishes |
+| `tech_done` | Technician reports completion | Customer confirms |
+| `completed / rated` | Service done | Rating |
+| `declined / cancelled` | Order closed | New request[cite: 9] |
+
+---
+
+## Chapter 5: Implementation
+
+### 5.1 Tools Used
+
+| Category | Tools |
 | :--- | :--- |
-| **Framework & Language** | `Flutter` • `Dart` |
-| **State Management** | `flutter_bloc` (`Cubit` — `GovernorateCubit`, `StreamListCubit`) |
-| **Backend & Database** | `Firebase Authentication` • `Google Sign-In` • `Cloud Firestore` (Real-time Streams & Transactions) |
-| **Packages** | `image_picker` • `google_fonts` (Cairo) • `firebase_messaging` • `fluttertoast` |
-| **UI/UX Design System** | `Figma` • خط **Cairo** • أيقونات **Tabler Icons** • دعم كامل لـ **RTL** |
-| **Color Palette** | Primary `#195B66` • Background `#F6F9F9` • Text `#16262D` |
+| Framework | Flutter (Dart) |
+| State Management | `flutter_bloc` (Cubit) |
+| Backend | Firebase Authentication, Google Sign-In, Cloud Firestore |
+| Device Features | `image_picker`, `firebase_messaging` |
+| UI | `google_fonts` (Cairo), `fluttertoast` |
+| Design | Figma, HTML prototype[cite: 12] |
 
-### الطبقات البرمجية وقاعدة البيانات
-* **Layered Architecture:** `Presentation (Screens/Widgets)` ➔ `State (Cubits)` ➔ `Repository & Services (DataRepository, RequestsService)` ➔ `Firebase (Auth & Firestore)`.
-* **Firestore Collections:**
-  * `users` *(بيانات العملاء + `notifications`)*
-  * `technicians` *(بيانات الفنيين، التخصص، حالة التوثيق، التقييمات + `reviews` & `notifications`)*
-  * `Requests` *(تفاصيل الطلب، الحالة، الاتفاق، ورقم تسلسلي عبر `Firestore Transaction`)*
-  * `chats` *(المحادثات المرتبطة برقم الطلب + `messages`)*
-  * `Counters` & `support_messages` *(ترقيم الطلبات وبلاغات الدعم)*
+### 5.2 Main Parts & 5.3 Screens
+8 أقسام صيانة عبر 27 محافظة، ترقيم تسلسلي للطلبات عبر Firestore Transaction، شات لحظي، تتبع وتقييم، وإدارة الحساب والدعم (صور الشاشات من الكتيب: `assets/booklet/screens-overview.png` و `assets/booklet/order-flow.png`)[cite: 10, 11, 12, 13].
 
 ---
 
-## التشغيل المحلي وخطة التطوير (Setup & Roadmap)
+## Chapter 6: Testing & Results
 
-### خطوات التشغيل
-```bash
-git clone [https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-.git](https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-.git)
-cd Final-Project-ITC-SHR5-SWD8-S1-team3-
-flutter pub get
-flutter run
+### 6.1 Testing Strategy
+
+| Test Level | Tool | What Was Tested | Result |
+| :--- | :--- | :--- | :---: |
+| Prototype flow checks | Playwright script | Main flows and exceptions | 15 / 15 passing |
+| Visual check | Screen captures | RTL layout and states | Captured |
+| App manual testing | Device / emulator | Flutter app flows | To be added |
+| App automated tests | `flutter_test` | Not yet written | Next phase[cite: 14] |
+
+### 6.3 Results & Achievements
+* **55** شاشة في Figma (29 عميل، 26 فني)
