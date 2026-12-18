@@ -17,7 +17,7 @@
 
 <br />
 
-[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing) &nbsp;|&nbsp; [**GitHub Repository**](https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-)
+[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing) &nbsp;|&nbsp; 
 
 </div>
 
@@ -73,18 +73,18 @@
 
 | ID | Requirement |
 | :--- | :--- |
-| `FR-01` | تسجيل ودخول العميل بالبريد أو Google واستعادة كلمة المرور |
-| `FR-02` | تسجيل الفني بالبيانات، التخصص، السعر، المدن، وصور البطاقة |
-| `FR-03` | مراجعة حساب الفني (`pending` / `accepted` / `rejected` مع السبب) |
-| `FR-04` | تصفح وبحث الفنيين حسب الخدمة والمنطقة والفرز بالأقل سعراً |
-| `FR-05` | عرض ملف الفني والتقييمات ومراجعات العملاء |
-| `FR-06` | إرسال طلب خدمة مع الوصف، العنوان، والموعد |
-| `FR-07` | قبول أو رفض الطلب من الفني |
-| `FR-08` | محادثة فورية داخل التطبيق بعد القبول |
-| `FR-09` | اقتراح السعر والمدة والموعد وموافقة العميل أو رفضه |
-| `FR-10` | تتبع حالة الطلب حتى الإتمام |
-| `FR-11` | تأكيد الإتمام وتقييم الفني |
-| `FR-12` | إشعارات داخلية، إلغاء، إتاحة الفني، ودعم فني |
+| `FR-01` | تسجيل ودخول العميل بالبريد أو Google واستعادة كلمة المرور           |
+| `FR-02` | تسجيل الفني بالبيانات، التخصص، السعر، المدن، وصور البطاقة           |
+| `FR-03` | مراجعة حساب الفني (`pending` / `accepted` / `rejected` مع السبب)           |
+| `FR-04` | تصفح وبحث الفنيين حسب الخدمة والمنطقة والفرز بالأقل سعراً           |
+| `FR-05` | عرض ملف الفني والتقييمات ومراجعات العملاء           |
+| `FR-06` | إرسال طلب خدمة مع الوصف، العنوان، والموعد           |
+| `FR-07` | قبول أو رفض الطلب من الفني           |
+| `FR-08` | محادثة فورية داخل التطبيق بعد القبول           |
+| `FR-09` | اقتراح السعر والمدة والموعد وموافقة العميل أو رفضه           |
+| `FR-10` | تتبع حالة الطلب حتى الإتمام           |
+| `FR-11` | تأكيد الإتمام وتقييم الفني          |
+| `FR-12` | إشعارات داخلية، إلغاء، إتاحة الفني، ودعم فني           |
 
 ### 3.2 Non-Functional Requirements
 
@@ -173,5 +173,4 @@
 
 ### 7.4 Links
 * **Figma Design:** https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1
-* **Team Repository:** https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-
 * **Demo Video:** https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing55** شاشة في Figma (29 عميل، 26 فني)
