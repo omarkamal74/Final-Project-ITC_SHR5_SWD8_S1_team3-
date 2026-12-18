@@ -17,7 +17,7 @@
 
 <br />
 
-[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](Screen Record.mp4) &nbsp;|&nbsp;
+[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing) &nbsp;|&nbsp;
 
 </div>
 
@@ -173,5 +173,5 @@
 
 ### 7.4 Links
 - **Figma Design:** https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1
-- **Demo Video:** [Screen Record.mp4 شاشة في Figma (29 عميل، 26 فني)](https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing)
+- **Demo Video:** (https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing)
     
