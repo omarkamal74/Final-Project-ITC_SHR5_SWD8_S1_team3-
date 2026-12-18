@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,23 +9,20 @@ import 'package:final_project/cubit/governorate_state.dart';
 class CustomSelectPhoto extends StatelessWidget {
   final String type;
 
-  const CustomSelectPhoto({
-    super.key,
-    this.type = 'profile',
-  });
+  const CustomSelectPhoto({super.key, this.type = 'profile'});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<GovernorateCubit, GovernorateState>(
       builder: (context, state) {
-
         final isProfile = type == 'profile';
         final isFront = type == 'front';
 
-        final imagePath = isProfile? state.profileImage
+        final imagePath = isProfile
+            ? state.profileImage
             : isFront
-                ? state.frontIdImage
-                : state.backIdImage;
+            ? state.frontIdImage
+            : state.backIdImage;
 
         return GestureDetector(
           onTap: () async {
@@ -55,12 +53,16 @@ class CustomSelectPhoto extends StatelessWidget {
                     decoration: BoxDecoration(
                       border: Border.all(color: Color(0xff195b66)),
                       shape: isProfile ? BoxShape.circle : BoxShape.rectangle,
-                      borderRadius: isProfile ? null : BorderRadius.circular(12),
+                      borderRadius: isProfile
+                          ? null
+                          : BorderRadius.circular(12),
                       color: Colors.white,
                     ),
                     child: imagePath != null
                         ? ClipRRect(
-                            borderRadius: BorderRadius.circular(isProfile ? 50 : 12),
+                            borderRadius: BorderRadius.circular(
+                              isProfile ? 50 : 12,
+                            ),
                             child: Image.file(
                               File(imagePath),
                               fit: BoxFit.cover,
@@ -74,7 +76,9 @@ class CustomSelectPhoto extends StatelessWidget {
                                     color: Color(0xff195b66),
                                   )
                                 : Text(
-                                    isFront ? 'الوجه الأمامي للبطاقة' : 'الوجه الخلفي للبطاقة',
+                                    isFront
+                                        ? 'الوجه الأمامي للبطاقة'
+                                        : 'الوجه الخلفي للبطاقة',
                                     style: TextStyle(
                                       color: Color(0xff195b66),
                                       fontSize: 16,
@@ -92,10 +96,7 @@ class CustomSelectPhoto extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Color(0xff195b66),
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 3,
-                        ),
+                        border: Border.all(color: Colors.white, width: 3),
                       ),
                       child: Icon(
                         Icons.camera_alt_outlined,

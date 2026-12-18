@@ -3,7 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/theme/app_colors.dart';
 
-// تواصل مع الدعم (T26): شيت بيطلع من تحت
 Future<void> showTechSupportSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -146,20 +145,20 @@ class _TechSupportSheetState extends State<_TechSupportSheet> {
                 onPressed: _sending ? null : _send,
                 child: _sending
                     ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                     : const Text(
-                  'إرسال الرسالة',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                        'إرسال الرسالة',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
               ),
             ),
           ],

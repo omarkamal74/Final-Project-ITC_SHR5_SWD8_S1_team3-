@@ -27,19 +27,20 @@ abstract class GovernorateState {
 
   final String userName;
   final String userGovernorate;
-  final String userCity; 
-  final List<TechnicianModel> acceptedTechnicians; 
+  final String userCity;
+  final List<TechnicianModel> acceptedTechnicians;
 
   final bool isNearby;
   final String selectedSortType;
   final String selectedSpecialization;
-  
+
   final String searchQuery;
   final String homeSearchQuery;
   final List<TechnicianModel> filteredTechnicians;
 
   final DateTime? visitDate;
   final TimeOfDay? visitTime;
+
   GovernorateState({
     required this.governorate,
     required this.governorates,
@@ -70,47 +71,46 @@ abstract class GovernorateState {
     this.searchQuery = '',
     this.filteredTechnicians = const [],
     this.homeSearchQuery = '',
-    
   });
 }
 
 class GovernorateInitialState extends GovernorateState {
   GovernorateInitialState()
-      : super(
-          governorate: "اختر المحافظة",
-          governorates: [
-            "القاهرة",
-            "الجيزة",
-            "الإسكندرية",
-            "الشرقية",
-            "الدقهلية",
-            "القليوبية",
-            "الغربية",
-            "المنوفية",
-            "البحيرة",
-            "كفر الشيخ",
-            "دمياط",
-            "بورسعيد",
-            "الإسماعيلية",
-            "السويس",
-            "شمال سيناء",
-            "جنوب سيناء",
-            "الفيوم",
-            "بني سويف",
-            "المنيا",
-            "أسيوط",
-            "سوهاج",
-            "قنا",
-            "الأقصر",
-            "أسوان",
-            "البحر الأحمر",
-            "الوادي الجديد",
-            "مطروح",
-          ],
-          city: "اختر المدينة",
-          cities: [],
-          selectedCities: [],
-        );
+    : super(
+        governorate: "اختر المحافظة",
+        governorates: [
+          "القاهرة",
+          "الجيزة",
+          "الإسكندرية",
+          "الشرقية",
+          "الدقهلية",
+          "القليوبية",
+          "الغربية",
+          "المنوفية",
+          "البحيرة",
+          "كفر الشيخ",
+          "دمياط",
+          "بورسعيد",
+          "الإسماعيلية",
+          "السويس",
+          "شمال سيناء",
+          "جنوب سيناء",
+          "الفيوم",
+          "بني سويف",
+          "المنيا",
+          "أسيوط",
+          "سوهاج",
+          "قنا",
+          "الأقصر",
+          "أسوان",
+          "البحر الأحمر",
+          "الوادي الجديد",
+          "مطروح",
+        ],
+        city: "اختر المدينة",
+        cities: [],
+        selectedCities: [],
+      );
 }
 
 class GovernorateUpdatedState extends GovernorateState {

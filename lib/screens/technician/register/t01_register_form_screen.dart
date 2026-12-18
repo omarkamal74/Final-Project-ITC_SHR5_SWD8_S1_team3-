@@ -6,11 +6,6 @@ import 'package:final_project/screens/technician/shared/tech_widgets.dart';
 import 'package:final_project/screens/technician/register/t02_terms_screen.dart';
 import 'package:final_project/screens/technician/register/t04_pending_screen.dart';
 
-// ==========================================================
-// T01 - إنشاء حساب فني (فاضي)
-// T03 - إنشاء حساب (بعد التعبئة) = نفس الشاشة لكن فيها بيانات
-// لو بعتّ initialData بيتملّى الفورم، ولو مبعتّش بيبقى فاضي
-// ==========================================================
 class TechRegisterFormScreen extends StatefulWidget {
   final TechRegisterData? initialData;
 
@@ -40,7 +35,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
   List<String> selectedCities = [];
   bool agreedToTerms = false;
 
-  // أنواع الشغل زي Figma بالترتيب
   final List<Map<String, dynamic>> jobs = [
     {'name': 'تكييف وتبريد', 'icon': Icons.ac_unit},
     {'name': 'سباكة', 'icon': Icons.water_drop_outlined},
@@ -90,7 +84,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
     super.dispose();
   }
 
-  // اختيار صورة من المعرض. الشرط: ترجع المسار ونعرضه في الخانة
   Future<String?> pickImage() async {
     final XFile? file = await picker.pickImage(
       source: ImageSource.gallery,
@@ -120,7 +113,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
     }
   }
 
-  // الضغط على "الشروط والأحكام" بيفتح T02. لو وافق بترجع true والخانة بتتعلم لوحدها
   Future<void> openTerms() async {
     final bool? accepted = await Navigator.push<bool>(
       context,
@@ -131,7 +123,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
     }
   }
 
-  // زرار "إنشاء حساب": بيتأكد من البيانات، وبعدين يروح T04
   void submit() {
     if (nameController.text.trim().isEmpty ||
         phoneController.text.trim().isEmpty ||
@@ -179,7 +170,10 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
   Widget sectionTitle(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 8, top: 4),
-      child: Text(text, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+      child: Text(
+        text,
+        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+      ),
     );
   }
 
@@ -217,7 +211,9 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
           margin: EdgeInsets.all(4),
           padding: EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? AppColors.primary.withValues(alpha: 0.12) : Colors.white,
+            color: selected
+                ? AppColors.primary.withValues(alpha: 0.12)
+                : Colors.white,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.border,
@@ -227,9 +223,11 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
             children: [
               Icon(job['icon'] as IconData, color: AppColors.primary),
               SizedBox(height: 6),
-              Text(name,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+              Text(
+                name,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),
@@ -250,7 +248,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // صورتك (اختياري)
             TechCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,7 +265,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
             ),
             SizedBox(height: 12),
 
-            // بياناتك
             TechCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,7 +287,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
             ),
             SizedBox(height: 12),
 
-            // بيانات الدخول
             TechCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,14 +308,17 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
                   SizedBox(height: 8),
                   Text(
                     'البريد وكلمة السر دول اللي هتدخل بيهم على التطبيق بعد ما تراجع طلبك.',
-                    style: TextStyle(color: AppColors.textSoft, fontSize: 12, height: 1.5),
+                    style: TextStyle(
+                      color: AppColors.textSoft,
+                      fontSize: 12,
+                      height: 1.5,
+                    ),
                   ),
                 ],
               ),
             ),
             SizedBox(height: 16),
 
-            // نوع الشغل
             sectionTitle('نوع الشغل'),
             Row(
               children: [
@@ -340,7 +338,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
             ),
             SizedBox(height: 16),
 
-            // السعر
             TechCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -369,14 +366,17 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
                   SizedBox(height: 8),
                   Text(
                     'الأسعار بدون مواد — المواد بتتحسب للعميل بعد المعاينة بموافقته.',
-                    style: TextStyle(color: AppColors.textSoft, fontSize: 12, height: 1.5),
+                    style: TextStyle(
+                      color: AppColors.textSoft,
+                      fontSize: 12,
+                      height: 1.5,
+                    ),
                   ),
                 ],
               ),
             ),
             SizedBox(height: 16),
 
-            // خبرتك ومناطقك
             TechCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -389,8 +389,10 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
                     keyboard: TextInputType.number,
                   ),
                   SizedBox(height: 12),
-                  Text('المحافظة',
-                      style: TextStyle(color: AppColors.textSoft, fontSize: 12)),
+                  Text(
+                    'المحافظة',
+                    style: TextStyle(color: AppColors.textSoft, fontSize: 12),
+                  ),
                   SizedBox(height: 6),
                   DropdownButtonFormField<String>(
                     value: governorate,
@@ -410,8 +412,10 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
                     },
                   ),
                   SizedBox(height: 12),
-                  Text('المدن اللي بتغطيها',
-                      style: TextStyle(color: AppColors.textSoft, fontSize: 12)),
+                  Text(
+                    'المدن اللي بتغطيها',
+                    style: TextStyle(color: AppColors.textSoft, fontSize: 12),
+                  ),
                   SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -444,7 +448,6 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
             ),
             SizedBox(height: 16),
 
-            // بطاقة الرقم القومي
             sectionTitle('بطاقة الرقم القومي'),
             Row(
               children: [
@@ -474,14 +477,17 @@ class _TechRegisterFormScreenState extends State<TechRegisterFormScreen> {
             ),
             SizedBox(height: 20),
 
-            // الموافقة على الشروط
             InkWell(
               onTap: openTerms,
               child: Row(
                 children: [
                   Icon(
-                    agreedToTerms ? Icons.check_box : Icons.check_box_outline_blank,
-                    color: agreedToTerms ? AppColors.primary : AppColors.textSoft,
+                    agreedToTerms
+                        ? Icons.check_box
+                        : Icons.check_box_outline_blank,
+                    color: agreedToTerms
+                        ? AppColors.primary
+                        : AppColors.textSoft,
                   ),
                   SizedBox(width: 8),
                   Expanded(

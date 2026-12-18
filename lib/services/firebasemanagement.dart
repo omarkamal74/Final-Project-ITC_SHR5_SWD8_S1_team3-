@@ -45,11 +45,11 @@ class Firebasemanagement {
         .doc(requestModel.technician_id)
         .collection('notifications')
         .add({
-      'text': 'طلب جديد #$number من $clientName',
-      'createdAt': FieldValue.serverTimestamp(),
-      'read': false,
-      'requestId': request.id,
-    });
+          'text': 'طلب جديد #$number من $clientName',
+          'createdAt': FieldValue.serverTimestamp(),
+          'read': false,
+          'requestId': request.id,
+        });
 
     return request.id;
   }

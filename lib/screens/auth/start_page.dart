@@ -1,4 +1,3 @@
-
 import 'package:final_project/screens/auth/login.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/screens/auth/role_page.dart';
@@ -17,25 +16,18 @@ class StartPage extends StatelessWidget {
             children: [
               SizedBox(height: 45),
               Text(
-                'صيانة بيتك بقت أسهل',
+                'أصلاحك',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 35, fontWeight: FontWeight.w700,color: Color(0xff195b66)),
               ),
-
 
               Text(
                 'كل اللي تحتاجه لصيانة بيتك في مكان واحد',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                ),
+                style: TextStyle(fontSize: 20),
               ),
 
               Spacer(),
-
 
               SizedBox(
                 width: 250,
@@ -81,7 +73,6 @@ class StartPage extends StatelessWidget {
                 ),
               ),
 
-
               Spacer(),
 
               SizedBox(
@@ -99,17 +90,12 @@ class StartPage extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => RolePage(),
-                      ),
+                      MaterialPageRoute(builder: (context) => RolePage()),
                     );
                   },
                   child: Text(
                     'ابدأ الآن',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -122,7 +108,7 @@ class StartPage extends StatelessWidget {
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Color(0xff195b66),
-                    side: const BorderSide(
+                    side: BorderSide(
                       color: Color(0xff195b66),
                       width: 1.3,
                     ),
@@ -133,17 +119,12 @@ class StartPage extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (context) => Login(),
-                      ),
+                      MaterialPageRoute(builder: (context) => Login()),
                     );
                   },
                   child: Text(
                     'عندي حساب',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

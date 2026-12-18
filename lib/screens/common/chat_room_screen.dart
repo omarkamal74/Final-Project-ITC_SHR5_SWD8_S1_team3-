@@ -3,6 +3,8 @@ import 'package:final_project/widgets/common_widgets.dart';
 import 'package:final_project/services/requests_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:final_project/screens/technician/requests/tech_proposal_sheet.dart';
+import 'package:final_project/screens/client/requests/client_chat_proposal_card.dart';
 
 class ChatRoomScreen extends StatefulWidget {
   final String requestId;
@@ -61,11 +63,16 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
             Container(
               width: double.infinity,
               padding: EdgeInsets.fromLTRB(
-                  16, MediaQuery.of(context).padding.top + 12, 16, 16),
+                16,
+                MediaQuery.of(context).padding.top + 12,
+                16,
+                16,
+              ),
               decoration: BoxDecoration(
                 color: kTeal,
-                borderRadius:
-                    BorderRadius.vertical(bottom: Radius.circular(28)),
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(28),
+                ),
               ),
               child: Row(
                 children: [
@@ -74,39 +81,55 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                     child: Container(
                       width: 36,
                       height: 36,
-                      decoration: BoxDecoration(
-                          color: Color(0x26FFFFFF), shape: BoxShape.circle),
-                      child: Icon(Icons.arrow_forward,
-                          color: Colors.white, size: 20),
+                      decoration: const BoxDecoration(
+                        color: Color(0x26FFFFFF),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.arrow_forward,
+                        color: Colors.white,
+                        size: 20,
+                      ),
                     ),
                   ),
-                  SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.title,
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold)),
-                      Text(widget.subtitle,
-                          style: TextStyle(
-                              color: Color(0xffBAD3D7), fontSize: 12)),
+                      Text(
+                        widget.title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        widget.subtitle,
+                        style: const TextStyle(
+                          color: Color(0xffBAD3D7),
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                 ],
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(12),
+              padding: const EdgeInsets.all(12),
               child: Text(
                 'اتفقوا هنا على كل التفاصيل والميعاد.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: kMuted),
               ),
             ),
+            if (widget.isTechnician)
+              TechProposalEntry(requestId: widget.requestId)
+            else
+              ClientChatProposalCard(requestId: widget.requestId),
             Expanded(
-              child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              child: StreamBuilder(
                 stream: FirebaseFirestore.instance
                     .collection('chats')
                     .doc(widget.requestId)
@@ -123,21 +146,44 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                   }
                   if (!snap.hasData) {
                     return Center(
-                        child: CircularProgressIndicator(color: kTeal));
+                      child: CircularProgressIndicator(color: kTeal),
+                    );
                   }
                   final docs = snap.data!.docs;
                   if (docs.isEmpty) {
                     return Center(
-                      child: Text('ابدأ المحادثة',
-                          style: TextStyle(color: kMuted)),
+                      child: Text(
+                        'ابدأ المحادثة',
+                        style: TextStyle(color: kMuted),
+                      ),
                     );
                   }
                   return ListView.builder(
                     reverse: true,
-                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     itemCount: docs.length,
                     itemBuilder: (context, i) {
                       final m = docs[i].data();
+                      if (m['type'] == 'system') {
+                        return Center(
+                          child: Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xffe6eef0),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              (m['text'] ?? '') as String,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 12, color: kMuted),
+                            ),
+                          ),
+                        );
+                      }
                       final mine = m['sender_id'] == myId;
                       return Align(
                         alignment: mine
@@ -145,10 +191,13 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                             : AlignmentDirectional.centerEnd,
                         child: Container(
                           constraints: BoxConstraints(
-                              maxWidth: MediaQuery.of(context).size.width * 0.75),
-                          margin: EdgeInsets.only(bottom: 8),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 10),
+                            maxWidth: MediaQuery.of(context).size.width * 0.75,
+                          ),
+                          margin: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
                           decoration: BoxDecoration(
                             color: mine ? kTeal : Colors.white,
                             borderRadius: BorderRadius.circular(16),
@@ -157,8 +206,9 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                           child: Text(
                             (m['text'] ?? '') as String,
                             style: TextStyle(
-                                fontSize: 14,
-                                color: mine ? Colors.white : kInk),
+                              fontSize: 14,
+                              color: mine ? Colors.white : kInk,
+                            ),
                           ),
                         ),
                       );
@@ -170,7 +220,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
             SafeArea(
               top: false,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(12, 8, 12, 8),
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
                 child: Row(
                   children: [
                     Expanded(
@@ -184,8 +234,10 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                           hintText: 'اكتب رسالة...',
                           filled: true,
                           fillColor: Colors.white,
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 10),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(24),
                             borderSide: BorderSide(color: kLine),
@@ -197,16 +249,21 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     GestureDetector(
                       onTap: _send,
                       child: Container(
                         width: 46,
                         height: 46,
                         decoration: BoxDecoration(
-                            color: kTeal, shape: BoxShape.circle),
-                        child: Icon(Icons.send,
-                            color: Colors.white, size: 20),
+                          color: kTeal,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.send,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                     ),
                   ],

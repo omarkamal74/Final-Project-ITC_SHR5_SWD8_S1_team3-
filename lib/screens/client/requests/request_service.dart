@@ -87,7 +87,7 @@ class RequestService extends StatelessWidget {
                               Text(
                                 technician.specialization == 'خدمات اخرى'
                                     ? (technician.otherSpecialization ??
-                                        'خدمات اخرى')
+                                          'خدمات اخرى')
                                     : technician.specialization,
                                 style: TextStyle(
                                   fontSize: 14,
@@ -98,14 +98,20 @@ class RequestService extends StatelessWidget {
                           ),
                           Expanded(child: SizedBox()),
                           Icon(Icons.star, size: 16, color: Color(0xffd9822b)),
-                          Text("4.9", style: TextStyle(color: Color(0xffd9822b))),
+                          Text(
+                            "4.9",
+                            style: TextStyle(color: Color(0xffd9822b)),
+                          ),
                         ],
                       ),
                     ),
                     SizedBox(height: 20),
                     Text(
                       "ايه المشكلة؟",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     SizedBox(height: 5),
                     CustomTextfield(
@@ -213,7 +219,10 @@ class RequestService extends StatelessWidget {
                     SizedBox(height: 20),
                     Text(
                       "الموعد",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     SizedBox(height: 10),
                     Text(

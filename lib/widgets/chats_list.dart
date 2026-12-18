@@ -75,31 +75,41 @@ class ChatsList extends StatelessWidget {
                     CircleAvatar(
                       radius: 22,
                       backgroundColor: Color(0xffE6EEF0),
-                      child: Text(initial,
-                          style: TextStyle(
-                              color: kTeal, fontWeight: FontWeight.bold)),
+                      child: Text(
+                        initial,
+                        style: TextStyle(
+                          color: kTeal,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                     SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(chat.otherName,
-                              style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                  color: kInk)),
+                          Text(
+                            chat.otherName,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: kInk,
+                            ),
+                          ),
                           SizedBox(height: 2),
-                          Text(chat.lastMessage,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: 12, color: kMuted)),
+                          Text(
+                            chat.lastMessage,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 12, color: kMuted),
+                          ),
                         ],
                       ),
                     ),
-                    Text('#${chat.requestNumber}',
-                        style: TextStyle(fontSize: 11, color: kMuted)),
+                    Text(
+                      '#${chat.requestNumber}',
+                      style: TextStyle(fontSize: 11, color: kMuted),
+                    ),
                   ],
                 ),
               ),

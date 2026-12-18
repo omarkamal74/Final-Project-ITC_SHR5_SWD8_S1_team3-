@@ -7,24 +7,18 @@ class Specializationitem extends StatelessWidget {
   final String name;
   final IconData? icon;
 
-  const Specializationitem({
-    super.key,
-    required this.name,
-    this.icon,
-  });
+  const Specializationitem({super.key, required this.name, this.icon});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<GovernorateCubit, GovernorateState>(
       builder: (context, state) {
-        final isSelected =
-            state.selectedSpecialization.contains(name);
+        final isSelected = state.selectedSpecialization.contains(name);
 
         return Expanded(
           child: GestureDetector(
             onTap: () {
-              context.read<GovernorateCubit>()
-                  .selectSpecialization(name);
+              context.read<GovernorateCubit>().selectSpecialization(name);
             },
             child: Container(
               height: 70,
@@ -40,16 +34,14 @@ class Specializationitem extends StatelessWidget {
                 children: [
                   Icon(
                     icon,
-                    color: isSelected? Color(0xff17616B) : Color(0xff66818A),
+                    color: isSelected ? Color(0xff17616B) : Color(0xff66818A),
                     size: 24,
                   ),
                   SizedBox(height: 5),
                   Text(
                     name,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(fontSize: 12),
                   ),
                 ],
               ),

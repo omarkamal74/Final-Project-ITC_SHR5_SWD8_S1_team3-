@@ -21,75 +21,92 @@ class _ClientRequstesState extends State<ClientRequstes> {
   RequestTab tab = RequestTab.active;
 
   void _newRequest(BuildContext context) {
-    Navigator.push(
-        context, MaterialPageRoute(builder: (_) => Technicains()));
+    Navigator.push(context, MaterialPageRoute(builder: (_) => Technicains()));
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => StreamListCubit<ServiceRequestModel>(
-          DataRepository.clientRequests()),
-      child: BlocBuilder<StreamListCubit<ServiceRequestModel>,
-          StreamListState<ServiceRequestModel>>(
-        builder: (context, state) {
-          final all = state.items;
-          int count(RequestTab t) =>
-              all.where((r) => statusInfo(r.status).tab == t).length;
-          final shown =
-              all.where((r) => statusInfo(r.status).tab == tab).toList();
+      create: (_) =>
+          StreamListCubit<ServiceRequestModel>(DataRepository.clientRequests()),
+      child:
+          BlocBuilder<
+            StreamListCubit<ServiceRequestModel>,
+            StreamListState<ServiceRequestModel>
+          >(
+            builder: (context, state) {
+              final all = state.items;
+              int count(RequestTab t) =>
+                  all.where((r) => statusInfo(r.status).tab == t).length;
+              final shown = all
+                  .where((r) => statusInfo(r.status).tab == tab)
+                  .toList();
 
-          return Directionality(
-            textDirection: TextDirection.rtl,
-            child: Scaffold(
-              backgroundColor: kBg,
-              bottomNavigationBar: CustomBottomnavigation(current_index: 1),
-              body: Column(
-                children: [
-                  ScreenHeader(
-                    title: 'طلباتي',
-                    subtitle: '${all.length} طلب إجمالاً',
-                    trailing: GestureDetector(
-                      onTap: () => _newRequest(context),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: Color(0x26FFFFFF),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text('+ طلب جديد',
-                            style: TextStyle(
+              return Directionality(
+                textDirection: TextDirection.rtl,
+                child: Scaffold(
+                  backgroundColor: kBg,
+                  bottomNavigationBar: CustomBottomnavigation(current_index: 1),
+                  body: Column(
+                    children: [
+                      ScreenHeader(
+                        title: 'طلباتي',
+                        subtitle: '${all.length} طلب إجمالاً',
+                        trailing: GestureDetector(
+                          onTap: () => _newRequest(context),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color(0x26FFFFFF),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              '+ طلب جديد',
+                              style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 13,
-                                fontWeight: FontWeight.bold)),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        bottom: Container(
+                          padding: EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Color(0xff134A52),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            children: [
+                              _tabButton(
+                                'جارية',
+                                RequestTab.active,
+                                count(RequestTab.active),
+                              ),
+                              _tabButton(
+                                'منتهية',
+                                RequestTab.finished,
+                                count(RequestTab.finished),
+                              ),
+                              _tabButton(
+                                'ملغية',
+                                RequestTab.cancelled,
+                                count(RequestTab.cancelled),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                    bottom: Container(
-                      padding: EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Color(0xff134A52),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        children: [
-                          _tabButton('جارية', RequestTab.active,
-                              count(RequestTab.active)),
-                          _tabButton('منتهية', RequestTab.finished,
-                              count(RequestTab.finished)),
-                          _tabButton('ملغية', RequestTab.cancelled,
-                              count(RequestTab.cancelled)),
-                        ],
-                      ),
-                    ),
+                      Expanded(child: _body(context, state, shown)),
+                    ],
                   ),
-                  Expanded(child: _body(context, state, shown)),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+                ),
+              );
+            },
+          ),
     );
   }
 
@@ -105,18 +122,24 @@ class _ClientRequstesState extends State<ClientRequstes> {
             borderRadius: BorderRadius.circular(12),
           ),
           alignment: Alignment.center,
-          child: Text('$label $count',
-              style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  color: selected ? kTeal : Color(0xffBAD3D7))),
+          child: Text(
+            '$label $count',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: selected ? kTeal : Color(0xffBAD3D7),
+            ),
+          ),
         ),
       ),
     );
   }
 
-  Widget _body(BuildContext context, StreamListState<ServiceRequestModel> state,
-      List<ServiceRequestModel> shown) {
+  Widget _body(
+    BuildContext context,
+    StreamListState<ServiceRequestModel> state,
+    List<ServiceRequestModel> shown,
+  ) {
     if (state.loading) {
       return Center(child: CircularProgressIndicator(color: kTeal));
     }
@@ -146,7 +169,8 @@ class _ClientRequstesState extends State<ClientRequstes> {
           onTap: () => Navigator.push(
             context,
             MaterialPageRoute(
-                builder: (_) => ClientOrderDetails(requestId: r.id)),
+              builder: (_) => ClientOrderDetails(requestId: r.id),
+            ),
           ),
         );
       },

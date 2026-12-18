@@ -29,41 +29,29 @@ class CustomDropdown extends StatelessWidget {
         alignment: AlignmentDirectional.centerEnd,
         dropdownColor: Color(0xffF6F9F9),
         decoration: InputDecoration(
-          errorStyle: TextStyle(fontSize: 14,),
+          errorStyle: TextStyle(fontSize: 14),
           filled: true,
           fillColor: Color(0xffF6F9F9),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: Color(0xffD9E3E6),
-              width: 1.5,
-            ),
+            borderSide: BorderSide(color: Color(0xffD9E3E6), width: 1.5),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(
-              color: Color(0xff80A5AB),
-              width: 1.5,
-            ),
+            borderSide: BorderSide(color: Color(0xff80A5AB), width: 1.5),
           ),
         ),
         hint: Align(
           alignment: Alignment.centerRight,
           child: Text(
             hint,
-            style: TextStyle(
-              fontSize: 16,
-              color: Color(0xff8A9298),
-            ),
+            style: TextStyle(fontSize: 16, color: Color(0xff8A9298)),
           ),
         ),
         items: items.map((item) {
           return DropdownMenuItem<String>(
             value: item,
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: Text(item),
-            ),
+            child: Align(alignment: Alignment.centerRight, child: Text(item)),
           );
         }).toList(),
         onChanged: enabled ? onChanged : null,

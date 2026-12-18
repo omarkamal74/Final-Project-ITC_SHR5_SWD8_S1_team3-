@@ -5,13 +5,20 @@ import 'package:final_project/theme/app_colors.dart';
 
 class TechStatusStrip extends StatelessWidget {
   final int completedCount;
+  final num? earnings;
 
-  const TechStatusStrip({super.key, required this.completedCount});
+  const TechStatusStrip({
+    super.key,
+    required this.completedCount,
+    this.earnings,
+  });
 
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
-    final techRef = FirebaseFirestore.instance.collection('technicians').doc(uid);
+    final techRef = FirebaseFirestore.instance
+        .collection('technicians')
+        .doc(uid);
 
     return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
       stream: techRef.snapshots(),
@@ -69,9 +76,16 @@ class TechStatusStrip extends StatelessWidget {
             const SizedBox(height: 10),
             Row(
               children: [
-                _stat(rating, 'تقييمك'),
-                const SizedBox(width: 8),
+                if (earnings != null) ...[
+                  _stat(
+                    '${earnings! % 1 == 0 ? earnings!.toInt() : earnings} ج',
+                    'إجمالي الأرباح',
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 _stat('$completedCount', 'طلبات مكتملة'),
+                const SizedBox(width: 8),
+                _stat(rating, 'تقييمك'),
               ],
             ),
           ],

@@ -62,8 +62,9 @@ class _TechEditDataScreenState extends State<TechEditDataScreen> {
       final pay = (d['paymentType'] ?? '').toString();
       if (pay == 'بالساعة' || pay == 'بالاتفاق') _payment = pay;
       final price = d['hourlyPrice'];
-      _hourly.text =
-      price is num ? price.toString().replaceAll(RegExp(r'\.0$'), '') : '';
+      _hourly.text = price is num
+          ? price.toString().replaceAll(RegExp(r'\.0$'), '')
+          : '';
       _loading = false;
     });
   }
@@ -91,12 +92,12 @@ class _TechEditDataScreenState extends State<TechEditDataScreen> {
           .collection('technicians')
           .doc(uid)
           .update({
-        'name': name,
-        'phone': phone,
-        'specialization': _spec,
-        'paymentType': _payment,
-        'hourlyPrice': price,
-      });
+            'name': name,
+            'phone': phone,
+            'specialization': _spec,
+            'paymentType': _payment,
+            'hourlyPrice': price,
+          });
       if (!mounted) return;
       techSnack(context, 'تم حفظ بياناتك');
       Navigator.pop(context);
@@ -121,71 +122,79 @@ class _TechEditDataScreenState extends State<TechEditDataScreen> {
         body: _loading
             ? const Center(child: CircularProgressIndicator())
             : ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            TechField(
-              label: 'الاسم',
-              hint: 'اكتب اسمك',
-              controller: _name,
-            ),
-            const SizedBox(height: 12),
-            TechField(
-              label: 'رقم الموبايل',
-              hint: 'اكتب رقم موبايلك',
-              controller: _phone,
-            ),
-            const SizedBox(height: 20),
-            const Text('نوع الشغل',
-                style: TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final s in kTechSpecializations)
-                  ChoiceChip(
-                    label: Text(s),
-                    selected: _spec == s,
-                    selectedColor: AppColors.primary,
-                    labelStyle: TextStyle(
-                        color: _spec == s ? Colors.white : AppColors.text),
-                    onSelected: (_) => setState(() => _spec = s),
+                padding: const EdgeInsets.all(16),
+                children: [
+                  TechField(
+                    label: 'الاسم',
+                    hint: 'اكتب اسمك',
+                    controller: _name,
                   ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            const Text('طريقة الدفع',
-                style: TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final p in ['بالساعة', 'بالاتفاق'])
-                  ChoiceChip(
-                    label: Text(p),
-                    selected: _payment == p,
-                    selectedColor: AppColors.primary,
-                    labelStyle: TextStyle(
-                        color: _payment == p ? Colors.white : AppColors.text),
-                    onSelected: (_) => setState(() => _payment = p),
+                  const SizedBox(height: 12),
+                  TechField(
+                    label: 'رقم الموبايل',
+                    hint: 'اكتب رقم موبايلك',
+                    controller: _phone,
                   ),
-              ],
-            ),
-            if (_payment == 'بالساعة') ...[
-              const SizedBox(height: 12),
-              TechField(
-                label: 'سعر الساعة بالجنيه',
-                hint: 'مثلاً 120',
-                controller: _hourly,
+                  const SizedBox(height: 20),
+                  const Text(
+                    'نوع الشغل',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final s in kTechSpecializations)
+                        ChoiceChip(
+                          label: Text(s),
+                          selected: _spec == s,
+                          selectedColor: AppColors.primary,
+                          labelStyle: TextStyle(
+                            color: _spec == s ? Colors.white : AppColors.text,
+                          ),
+                          onSelected: (_) => setState(() => _spec = s),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'طريقة الدفع',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final p in ['بالساعة', 'بالاتفاق'])
+                        ChoiceChip(
+                          label: Text(p),
+                          selected: _payment == p,
+                          selectedColor: AppColors.primary,
+                          labelStyle: TextStyle(
+                            color: _payment == p
+                                ? Colors.white
+                                : AppColors.text,
+                          ),
+                          onSelected: (_) => setState(() => _payment = p),
+                        ),
+                    ],
+                  ),
+                  if (_payment == 'بالساعة') ...[
+                    const SizedBox(height: 12),
+                    TechField(
+                      label: 'سعر الساعة بالجنيه',
+                      hint: 'مثلاً 120',
+                      controller: _hourly,
+                    ),
+                  ],
+                  const SizedBox(height: 24),
+                  TechButton(
+                    text: _saving ? 'جاري الحفظ...' : 'حفظ',
+                    onPressed: _saving ? () {} : _save,
+                  ),
+                ],
               ),
-            ],
-            const SizedBox(height: 24),
-            TechButton(
-              text: _saving ? 'جاري الحفظ...' : 'حفظ',
-              onPressed: _saving ? () {} : _save,
-            ),
-          ],
-        ),
       ),
     );
   }

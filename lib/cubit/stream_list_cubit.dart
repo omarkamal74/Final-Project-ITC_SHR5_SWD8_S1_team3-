@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class StreamListState<T> {
@@ -7,7 +8,7 @@ class StreamListState<T> {
   final String? error;
 
   StreamListState({this.loading = true, List<T>? items, this.error})
-      : items = items ?? <T>[];
+    : items = items ?? <T>[];
 }
 
 class StreamListCubit<T> extends Cubit<StreamListState<T>> {

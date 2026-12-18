@@ -15,8 +15,11 @@ class ChatModel {
     this.lastMessageAt,
   });
 
-  static ChatModel fromMap(Map<String, dynamic> map, String id,
-      {required bool isTechnician}) {
+  static ChatModel fromMap(
+    Map<String, dynamic> map,
+    String id, {
+    required bool isTechnician,
+  }) {
     return ChatModel(
       id: id,
       requestNumber: (map['requestNumber'] ?? 0) as int,

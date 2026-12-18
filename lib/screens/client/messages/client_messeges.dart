@@ -1,3 +1,4 @@
+
 import 'package:final_project/widgets/chats_list.dart';
 import 'package:final_project/widgets/common_widgets.dart';
 import 'package:final_project/widgets/custom_bottomNavigation.dart';
@@ -14,8 +15,8 @@ class ClientMesseges extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => StreamListCubit<ChatModel>(
-          DataRepository.chats(isTechnician: false)),
+      create: (_) =>
+          StreamListCubit<ChatModel>(DataRepository.chats(isTechnician: false)),
       child: Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
@@ -27,12 +28,16 @@ class ClientMesseges extends StatelessWidget {
                 title: 'رسايلي',
                 subtitle: 'كل شاتاتك مع الفنيين في مكان واحد',
               ),
+              SizedBox(height: 12),
               Expanded(
                 child: ChatsList(
-                  emptySubtitle: 'لما تبعتي طلب ويرضى الفني، هيفتحلك شات معاه هنا.',
+                  emptySubtitle:
+                      'لما تبعتي طلب ويرضى الفني، هيفتحلك شات معاه هنا.',
                   emptyButtonText: 'اطلب خدمة',
-                  onEmptyAction: () => Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => Technicains())),
+                  onEmptyAction: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => Technicains()),
+                  ),
                 ),
               ),
             ],

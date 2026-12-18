@@ -1,3 +1,4 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class TechnicianModel {
@@ -23,6 +24,9 @@ class TechnicianModel {
 
   final String workDescription;
 
+  final num? ratingSum;
+  final num? ratingCount;
+
   TechnicianModel({
     required this.id,
     required this.name,
@@ -39,7 +43,15 @@ class TechnicianModel {
     required this.governorate,
     required this.cities,
     required this.workDescription,
+    this.ratingSum = 0,
+    this.ratingCount = 0,
   });
+
+  double get averageRating {
+    final count = ratingCount ?? 0;
+    final sum = ratingSum ?? 0;
+    return count > 0 ? sum / count : 0;
+  }
 
   Map<String, dynamic> toMap() {
     return {
@@ -63,7 +75,7 @@ class TechnicianModel {
     };
   }
 
-  static TechnicianModel fromMap(Map<String, dynamic> map,String id,) {
+  static TechnicianModel fromMap(Map<String, dynamic> map, String id) {
     return TechnicianModel(
       id: id,
       name: map['name'] ?? '',
@@ -75,11 +87,14 @@ class TechnicianModel {
       specialization: map['specialization'] ?? '',
       otherSpecialization: map['otherSpecialization'],
       paymentType: map['paymentType'] ?? '',
-      hourlyPrice: map['hourlyPrice']?.toDouble(),
-      yearsOfExperience: map['yearsOfExperience'] ?? 0,
+      hourlyPrice: (map['hourlyPrice'] as num?)?.toDouble(),
+      yearsOfExperience:
+          (map['yearsOfExperience'] as num?)?.toInt() ?? 0,
       governorate: map['governorate'] ?? '',
       cities: List<String>.from(map['cities'] ?? []),
       workDescription: map['workDescription'] ?? '',
+      ratingSum: (map['ratingSum'] as num?) ?? 0,
+      ratingCount: (map['ratingCount'] as num?) ?? 0,
     );
   }
 }

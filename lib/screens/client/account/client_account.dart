@@ -1,4 +1,6 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:final_project/screens/technician/account/t02_terms_screen.dart';
 import 'package:final_project/widgets/common_widgets.dart';
 import 'package:final_project/widgets/custom_bottomNavigation.dart';
 import 'package:final_project/widgets/custom_dropdown.dart';
@@ -41,8 +43,9 @@ class _ClientAccountState extends State<ClientAccount> {
   @override
   void initState() {
     super.initState();
-    requestsCubit =
-        StreamListCubit<ServiceRequestModel>(DataRepository.clientRequests());
+    requestsCubit = StreamListCubit<ServiceRequestModel>(
+      DataRepository.clientRequests(),
+    );
     _load();
   }
 
@@ -61,8 +64,10 @@ class _ClientAccountState extends State<ClientAccount> {
       return;
     }
     try {
-      final doc =
-          await FirebaseFirestore.instance.collection('users').doc(uid).get();
+      final doc = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .get();
       if (doc.data() != null) {
         user = UserModel.fromMap(doc.data()!);
       }
@@ -86,8 +91,8 @@ class _ClientAccountState extends State<ClientAccount> {
   Future<void> _save() async {
     if (!formKey.currentState!.validate()) return;
     if (gov == null || city == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('اختار المحافظة والمدينة')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('اختار المحافظة والمدينة')));
       return;
     }
     final uid = _uid;
@@ -145,39 +150,44 @@ class _ClientAccountState extends State<ClientAccount> {
         body: loading
             ? Center(child: CircularProgressIndicator(color: kTeal))
             : user == null
-                ? EmptyState(
-                    icon: Icons.person_outline,
-                    title: 'مش لاقيين بيانات حسابك',
-                    subtitle: 'جرّب تسجل خروج وتدخل تاني.',
-                  )
-                : ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-                      _header(user!),
-                      Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Column(
-                          children: [
-                            _stats(),
-                            SizedBox(height: 14),
-                            editing ? _editCard() : _infoCard(user!),
-                            SizedBox(height: 14),
-                            _menu(),
-                          ],
-                        ),
-                      ),
-                    ],
+            ? EmptyState(
+                icon: Icons.person_outline,
+                title: 'مش لاقيين بيانات حسابك',
+                subtitle: 'جرّب تسجل خروج وتدخل تاني.',
+              )
+            : ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  _header(user!),
+                  Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        _stats(),
+                        SizedBox(height: 14),
+                        editing ? _editCard() : _infoCard(user!),
+                        SizedBox(height: 14),
+                        _menu(),
+                      ],
+                    ),
                   ),
+                ],
+              ),
       ),
     );
   }
 
   Widget _header(UserModel u) {
-    final initial =
-        u.name.trim().isEmpty ? '؟' : u.name.trim()[0].toUpperCase();
+    final initial = u.name.trim().isEmpty
+        ? '؟'
+        : u.name.trim()[0].toUpperCase();
     return Container(
       padding: EdgeInsets.fromLTRB(
-          20, MediaQuery.of(context).padding.top + 20, 20, 24),
+        20,
+        MediaQuery.of(context).padding.top + 12,
+        20,
+        20,
+      ),
       decoration: BoxDecoration(
         color: kTeal,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
@@ -187,31 +197,45 @@ class _ClientAccountState extends State<ClientAccount> {
           CircleAvatar(
             radius: 28,
             backgroundColor: Color(0xffF2D9A6),
-            child: Text(initial,
-                style: TextStyle(
-                    color: kTeal, fontSize: 22, fontWeight: FontWeight.bold)),
+            child: Text(
+              initial,
+              style: TextStyle(
+                color: kTeal,
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(u.name,
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold)),
-                Text(u.email,
-                    style: TextStyle(
-                        color: Color(0xffBAD3D7), fontSize: 12)),
+                Text(
+                  u.name,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 3),
+                Text(
+                  u.email,
+                  style: TextStyle(color: Color(0xffBAD3D7), fontSize: 12),
+                ),
                 Row(
                   children: [
-                    Icon(Icons.location_on_outlined,
-                        size: 14, color: Color(0xffBAD3D7)),
+                    Icon(
+                      Icons.location_on_outlined,
+                      size: 14,
+                      color: Color(0xffBAD3D7),
+                    ),
                     SizedBox(width: 2),
-                    Text('${u.city}، ${u.governorate}',
-                        style: TextStyle(
-                            color: Color(0xffBAD3D7), fontSize: 12)),
+                    Text(
+                      '${u.city}، ${u.governorate}',
+                      style: TextStyle(color: Color(0xffBAD3D7), fontSize: 12),
+                    ),
                   ],
                 ),
               ],
@@ -223,8 +247,10 @@ class _ClientAccountState extends State<ClientAccount> {
   }
 
   Widget _stats() {
-    return BlocBuilder<StreamListCubit<ServiceRequestModel>,
-        StreamListState<ServiceRequestModel>>(
+    return BlocBuilder<
+      StreamListCubit<ServiceRequestModel>,
+      StreamListState<ServiceRequestModel>
+    >(
       bloc: requestsCubit,
       builder: (context, state) {
         final total = state.items.length;
@@ -248,9 +274,14 @@ class _ClientAccountState extends State<ClientAccount> {
       decoration: _cardDecoration(),
       child: Column(
         children: [
-          Text(value,
-              style: TextStyle(
-                  fontSize: 20, fontWeight: FontWeight.bold, color: kInk)),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: kInk,
+            ),
+          ),
           SizedBox(height: 2),
           Text(label, style: TextStyle(fontSize: 12, color: kMuted)),
         ],
@@ -259,10 +290,10 @@ class _ClientAccountState extends State<ClientAccount> {
   }
 
   BoxDecoration _cardDecoration() => BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: kLine),
-      );
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(18),
+    border: Border.all(color: kLine),
+  );
 
   Widget _infoCard(UserModel u) {
     return Container(
@@ -272,19 +303,27 @@ class _ClientAccountState extends State<ClientAccount> {
         children: [
           Row(
             children: [
-              Text('بياناتي',
-                  style: TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold, color: kInk)),
+              Text(
+                'بياناتي',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: kInk,
+                ),
+              ),
               Spacer(),
               GestureDetector(
                 onTap: _startEdit,
                 child: Row(
                   children: [
-                    Text('تعديل',
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: kTeal,
-                            fontWeight: FontWeight.bold)),
+                    Text(
+                      'تعديل',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: kTeal,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     SizedBox(width: 4),
                     Icon(Icons.edit_outlined, size: 14, color: kTeal),
                   ],
@@ -309,8 +348,8 @@ class _ClientAccountState extends State<ClientAccount> {
         Icon(icon, size: 18, color: kMuted),
         SizedBox(width: 10),
         Expanded(
-            child: Text(text,
-                style: TextStyle(fontSize: 14, color: kInk))),
+          child: Text(text, style: TextStyle(fontSize: 14, color: kInk)),
+        ),
       ],
     );
   }
@@ -328,9 +367,14 @@ class _ClientAccountState extends State<ClientAccount> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('بياناتي',
-                style: TextStyle(
-                    fontSize: 16, fontWeight: FontWeight.bold, color: kInk)),
+            Text(
+              'بياناتي',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: kInk,
+              ),
+            ),
             SizedBox(height: 12),
             CustomTextfield(
               controller: nameC,
@@ -349,8 +393,7 @@ class _ClientAccountState extends State<ClientAccount> {
                   : null,
             ),
             SizedBox(height: 12),
-            Text('المحافظة',
-                style: TextStyle(fontSize: 12, color: kMuted)),
+            Text('المحافظة', style: TextStyle(fontSize: 12, color: kMuted)),
             SizedBox(height: 6),
             CustomDropdown(
               key: ValueKey('gov'),
@@ -363,8 +406,7 @@ class _ClientAccountState extends State<ClientAccount> {
               }),
             ),
             SizedBox(height: 12),
-            Text('المدينة',
-                style: TextStyle(fontSize: 12, color: kMuted)),
+            Text('المدينة', style: TextStyle(fontSize: 12, color: kMuted)),
             SizedBox(height: 6),
             CustomDropdown(
               key: ValueKey('city_$gov'),
@@ -387,7 +429,8 @@ class _ClientAccountState extends State<ClientAccount> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                       onPressed: saving ? null : _save,
                       child: saving
@@ -395,10 +438,17 @@ class _ClientAccountState extends State<ClientAccount> {
                               width: 20,
                               height: 20,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white))
-                          : Text('حفظ',
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(
+                              'حفظ',
                               style: TextStyle(
-                                  fontSize: 15, fontWeight: FontWeight.bold)),
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ),
                 ),
@@ -412,10 +462,12 @@ class _ClientAccountState extends State<ClientAccount> {
                         foregroundColor: kTeal,
                         side: BorderSide(color: kTeal),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
-                      onPressed:
-                          saving ? null : () => setState(() => editing = false),
+                      onPressed: saving
+                          ? null
+                          : () => setState(() => editing = false),
                       child: Text('إلغاء'),
                     ),
                   ),
@@ -442,15 +494,9 @@ class _ClientAccountState extends State<ClientAccount> {
           }),
           Divider(height: 1, color: kLine),
           _menuItem('الشروط والأحكام', kInk, Icons.chevron_left, () {
-            showDialog(
-              context: context,
-              builder: (_) => Directionality(
-                textDirection: TextDirection.rtl,
-                child: AlertDialog(
-                  title: Text('الشروط والأحكام'),
-                  content: Text('هيتضاف النص هنا.'),
-                ),
-              ),
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => TechTermsScreen()),
             );
           }),
           Divider(height: 1, color: kLine),
@@ -461,16 +507,25 @@ class _ClientAccountState extends State<ClientAccount> {
   }
 
   Widget _menuItem(
-      String title, Color color, IconData trailing, VoidCallback onTap) {
+    String title,
+    Color color,
+    IconData trailing,
+    VoidCallback onTap,
+  ) {
     return InkWell(
       onTap: onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 15),
         child: Row(
           children: [
-            Text(title,
-                style: TextStyle(
-                    fontSize: 14, fontWeight: FontWeight.bold, color: color)),
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
             Spacer(),
             Icon(trailing, size: 18, color: color == kInk ? kMuted : color),
           ],

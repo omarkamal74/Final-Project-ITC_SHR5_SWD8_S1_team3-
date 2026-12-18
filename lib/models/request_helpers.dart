@@ -22,27 +22,86 @@ const _tealBg = Color(0xffEAF4F6);
 RequestStatusInfo statusInfo(String status) {
   switch (status) {
     case 'accepted':
-      return RequestStatusInfo('الفني قبل الطلب', _teal, _tealBg, RequestTab.active);
+      return RequestStatusInfo(
+        'الفني قبل الطلب',
+        _teal,
+        _tealBg,
+        RequestTab.active,
+      );
+    case 'proposed':
+      return RequestStatusInfo(
+        'في انتظار الرد على الاقتراح',
+        _amber,
+        _amberBg,
+        RequestTab.active,
+      );
+    case 'agreed':
+      return RequestStatusInfo(
+        'تم الاتفاق',
+        _green,
+        _greenBg,
+        RequestTab.active,
+      );
     case 'on_the_way':
-      return RequestStatusInfo('الفني في الطريق', _teal, _tealBg, RequestTab.active);
+      return RequestStatusInfo(
+        'الفني في الطريق',
+        _teal,
+        _tealBg,
+        RequestTab.active,
+      );
     case 'tech_done':
-      return RequestStatusInfo('الفني خلّص · في انتظار تأكيدك', _amber, _amberBg, RequestTab.active);
+      return RequestStatusInfo(
+        'الفني خلّص · في انتظار تأكيدك',
+        _amber,
+        _amberBg,
+        RequestTab.active,
+      );
     case 'completed':
-      return RequestStatusInfo('تمت الخدمة', _green, _greenBg, RequestTab.finished);
+      return RequestStatusInfo(
+        'تمت الخدمة',
+        _green,
+        _greenBg,
+        RequestTab.finished,
+      );
     case 'rated':
-      return RequestStatusInfo('تمت الخدمة · تم التقييم', _green, _greenBg, RequestTab.finished);
+      return RequestStatusInfo(
+        'تمت الخدمة · تم التقييم',
+        _green,
+        _greenBg,
+        RequestTab.finished,
+      );
     case 'declined':
-      return RequestStatusInfo('اعتذر الفني', _red, _redBg, RequestTab.cancelled);
+      return RequestStatusInfo(
+        'اعتذر الفني',
+        _red,
+        _redBg,
+        RequestTab.cancelled,
+      );
     case 'cancelled':
       return RequestStatusInfo('ملغي', _red, _redBg, RequestTab.cancelled);
     default:
-      return RequestStatusInfo('في انتظار الفني', _amber, _amberBg, RequestTab.active);
+      return RequestStatusInfo(
+        'في انتظار الفني',
+        _amber,
+        _amberBg,
+        RequestTab.active,
+      );
   }
 }
 
 const _months = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'أغسطس',
+  'سبتمبر',
+  'أكتوبر',
+  'نوفمبر',
+  'ديسمبر',
 ];
 
 String _arabicDigits(int n) {
@@ -73,6 +132,8 @@ TechTab techTabOf(String status) {
     case 'pending':
       return TechTab.fresh;
     case 'accepted':
+    case 'proposed':
+    case 'agreed':
     case 'on_the_way':
     case 'tech_done':
       return TechTab.active;

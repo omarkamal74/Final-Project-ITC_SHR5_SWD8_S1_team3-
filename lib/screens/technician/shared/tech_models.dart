@@ -34,7 +34,6 @@ class TechRequest {
   });
 }
 
-
 final TechRequest sampleRequest = TechRequest(
   number: '1014',
   customerName: 'Nour Elsayed',
@@ -46,4 +45,3 @@ final TechRequest sampleRequest = TechRequest(
 
 const String sampleTechNewName = 'سامح عبد الله';
 const String sampleTechWithRequestName = 'علي محمود';
-

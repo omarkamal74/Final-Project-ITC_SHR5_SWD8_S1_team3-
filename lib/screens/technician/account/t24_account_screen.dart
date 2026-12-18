@@ -11,7 +11,6 @@ import 'package:final_project/screens/technician/account/t02_terms_screen.dart';
 import 'package:final_project/screens/technician/account/t26_support_sheet.dart';
 import 'package:final_project/screens/technician/account/t25_edit_data_screen.dart';
 
-// شاشة حسابي للفني (T24)
 class TechAccountScreen extends StatelessWidget {
   const TechAccountScreen({super.key});
 
@@ -43,23 +42,23 @@ class TechAccountScreen extends StatelessWidget {
           child: uid == null
               ? const Center(child: Text('سجّل دخولك الأول'))
               : StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-            stream: FirebaseFirestore.instance
-                .collection('technicians')
-                .doc(uid)
-                .snapshots(),
-            builder: (context, snap) {
-              if (snap.hasError) {
-                return const Center(
-                  child: Text('حصل خطأ في تحميل البيانات'),
-                );
-              }
-              if (!snap.hasData) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              final data = snap.data!.data() ?? {};
-              return _TechAccountBody(uid: uid, data: data);
-            },
-          ),
+                  stream: FirebaseFirestore.instance
+                      .collection('technicians')
+                      .doc(uid)
+                      .snapshots(),
+                  builder: (context, snap) {
+                    if (snap.hasError) {
+                      return const Center(
+                        child: Text('حصل خطأ في تحميل البيانات'),
+                      );
+                    }
+                    if (!snap.hasData) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    final data = snap.data!.data() ?? {};
+                    return _TechAccountBody(uid: uid, data: data);
+                  },
+                ),
         ),
       ),
     );
@@ -85,7 +84,6 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
     _statsFuture = _loadStats();
   }
 
-  // عدد الطلبات المكتملة والتقييمات المكتوبة من collection Requests
   Future<_Stats> _loadStats() async {
     try {
       final snap = await FirebaseFirestore.instance
@@ -100,9 +98,11 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
 
       final reviews = snap.docs
           .map((d) => d.data())
-          .where((r) =>
-      r['status'] == 'rated' &&
-          (r['review'] ?? '').toString().trim().isNotEmpty)
+          .where(
+            (r) =>
+                r['status'] == 'rated' &&
+                (r['review'] ?? '').toString().trim().isNotEmpty,
+          )
           .toList();
 
       return _Stats(completed, reviews);
@@ -131,7 +131,7 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => StartPage()),
-          (route) => false,
+      (route) => false,
     );
   }
 
@@ -189,7 +189,6 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
             ),
             const SizedBox(height: 12),
 
-            // كارت الفني
             _card(
               child: Row(
                 children: [
@@ -232,10 +231,11 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: (verified
-                                ? AppColors.success
-                                : AppColors.warning)
-                                .withValues(alpha: 0.12),
+                            color:
+                                (verified
+                                        ? AppColors.success
+                                        : AppColors.warning)
+                                    .withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -256,12 +256,9 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
               ),
             ),
 
-            // الإحصائيات
             Row(
               children: [
-                Expanded(
-                  child: _statBox('طلب مكتمل', '${stats.completed}'),
-                ),
+                Expanded(child: _statBox('طلب مكتمل', '${stats.completed}')),
                 const SizedBox(width: 8),
                 Expanded(
                   child: _statBox(
@@ -270,13 +267,10 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Expanded(
-                  child: _statBox('سنين خبرة', '${years.toInt()}'),
-                ),
+                Expanded(child: _statBox('سنين خبرة', '${years.toInt()}')),
               ],
             ),
 
-            // متاح لاستقبال طلبات
             _card(
               child: Row(
                 children: [
@@ -301,15 +295,11 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                       ],
                     ),
                   ),
-                  Switch(
-                    value: available,
-                    onChanged: (v) => _setAvailable(v),
-                  ),
+                  Switch(value: available, onChanged: (v) => _setAvailable(v)),
                 ],
               ),
             ),
 
-            // بياناتي
             _card(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,8 +336,6 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                 ],
               ),
             ),
-
-            // بيانات الدخول
             _card(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -362,15 +350,11 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                   ),
                   _infoRow('الإيميل', email),
                   _infoRow('كلمة السر', '••••••••'),
-                  _infoRow(
-                    'الحالة',
-                    verified ? 'متوثقة' : 'قيد المراجعة',
-                  ),
+                  _infoRow('الحالة', verified ? 'متوثقة' : 'قيد المراجعة'),
                 ],
               ),
             ),
 
-            // آراء العملاء
             _card(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -394,17 +378,13 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Text(
                         '${r['rating'] ?? ''} نجوم: ${r['review'] ?? ''}',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: AppColors.text,
-                        ),
+                        style: TextStyle(fontSize: 13, color: AppColors.text),
                       ),
                     ),
                 ],
               ),
             ),
 
-            // القائمة
             _card(
               child: Column(
                 children: [
@@ -420,10 +400,17 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
                       MaterialPageRoute(builder: (_) => TechTermsScreen()),
                     );
                   }),
-                  _menuItem(Icons.support_agent, 'تواصل مع الدعم',
-                          () => showTechSupportSheet(context)),
-                  _menuItem(Icons.logout, 'تسجيل الخروج', _logout,
-                      danger: true),
+                  _menuItem(
+                    Icons.support_agent,
+                    'تواصل مع الدعم',
+                    () => showTechSupportSheet(context),
+                  ),
+                  _menuItem(
+                    Icons.logout,
+                    'تسجيل الخروج',
+                    _logout,
+                    danger: true,
+                  ),
                 ],
               ),
             ),
@@ -494,8 +481,12 @@ class _TechAccountBodyState extends State<_TechAccountBody> {
     );
   }
 
-  Widget _menuItem(IconData icon, String title, VoidCallback onTap,
-      {bool danger = false}) {
+  Widget _menuItem(
+    IconData icon,
+    String title,
+    VoidCallback onTap, {
+    bool danger = false,
+  }) {
     final color = danger ? AppColors.danger : AppColors.text;
     return ListTile(
       contentPadding: EdgeInsets.zero,

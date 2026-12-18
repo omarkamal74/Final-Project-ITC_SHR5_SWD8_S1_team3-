@@ -2,8 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-
-
 enum ReviewResult { pending, accepted, rejected }
 
 class TechReview {
@@ -18,9 +16,7 @@ class TechReview {
   });
 }
 
-
 Duration reviewWaitTime = Duration(minutes: 1);
-
 
 Future<TechReview> fetchTechReview() async {
   try {
@@ -40,12 +36,14 @@ Future<TechReview> fetchTechReview() async {
       return TechReview(result: ReviewResult.pending);
     }
 
-    String status =
-        (data['status'] ?? 'pending').toString().trim().toLowerCase();
+    String status = (data['status'] ?? 'pending')
+        .toString()
+        .trim()
+        .toLowerCase();
 
     debugPrint('Technician UID: ${user.uid}');
-    debugPrint('Technician status: $status');    
-  ReviewResult result = ReviewResult.pending;
+    debugPrint('Technician status: $status');
+    ReviewResult result = ReviewResult.pending;
     if (status == 'accepted') {
       result = ReviewResult.accepted;
     } else if (status == 'rejected') {
@@ -68,6 +66,5 @@ Future<TechReview> fetchTechReview() async {
 Future<void> signOutTech() async {
   try {
     await FirebaseAuth.instance.signOut();
-  } catch (_) {
-  }
+  } catch (_) {}
 }

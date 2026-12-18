@@ -28,43 +28,55 @@ class RequestCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text('طلب #${request.requestNumber}',
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: kInk)),
+                Text(
+                  'طلب #${request.requestNumber}',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: kInk,
+                  ),
+                ),
                 Spacer(),
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: info.bg,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(info.label,
-                      style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: info.color)),
+                  child: Text(
+                    info.label,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: info.color,
+                    ),
+                  ),
                 ),
               ],
             ),
             SizedBox(height: 10),
-            Text(request.problemDescription,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 14, color: kInk)),
+            Text(
+              request.problemDescription,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 14, color: kInk),
+            ),
             SizedBox(height: 12),
             Row(
               children: [
-                Text(formatSent(request.createdAt.toDate()),
-                    style: TextStyle(fontSize: 12, color: kMuted)),
+                Text(
+                  formatSent(request.createdAt.toDate()),
+                  style: TextStyle(fontSize: 12, color: kMuted),
+                ),
                 Spacer(),
-                Text('التفاصيل',
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: kTeal)),
+                Text(
+                  'التفاصيل',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: kTeal,
+                  ),
+                ),
                 Icon(Icons.chevron_left, size: 18, color: kTeal),
               ],
             ),

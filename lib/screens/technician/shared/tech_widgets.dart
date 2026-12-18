@@ -1,12 +1,12 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:final_project/theme/app_colors.dart';
 
 void techSnack(BuildContext context, String text) {
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(text)),
+  );
 }
-
 
 void comingSoon(BuildContext context) {
   techSnack(context, 'oo');
@@ -34,7 +34,13 @@ class TechField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+        Text(
+          label,
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
+          ),
+        ),
         SizedBox(height: 8),
         TextField(
           controller: controller,
@@ -56,7 +62,6 @@ class TechField extends StatelessWidget {
   }
 }
 
-
 enum TechButtonStyle { primary, outline, danger }
 
 class TechButton extends StatelessWidget {
@@ -72,7 +77,9 @@ class TechButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+    );
 
     if (style == TechButtonStyle.primary) {
       return SizedBox(
@@ -85,13 +92,20 @@ class TechButton extends StatelessWidget {
             foregroundColor: Colors.white,
             shape: shape,
           ),
-          child: Text(text, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+          child: Text(
+            text,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 16,
+            ),
+          ),
         ),
       );
     }
 
-    final Color textColor =
-        style == TechButtonStyle.danger ? AppColors.danger : AppColors.text;
+    final Color textColor = style == TechButtonStyle.danger
+        ? AppColors.danger
+        : AppColors.text;
 
     return SizedBox(
       width: double.infinity,
@@ -104,7 +118,10 @@ class TechButton extends StatelessWidget {
           side: BorderSide(color: AppColors.border),
           shape: shape,
         ),
-        child: Text(text, style: TextStyle(fontWeight: FontWeight.w700)),
+        child: Text(
+          text,
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
       ),
     );
   }
@@ -115,7 +132,11 @@ class TechCard extends StatelessWidget {
   final Color? borderColor;
   final Color? fillColor;
 
-  TechCard({required this.child, this.borderColor, this.fillColor});
+  TechCard({
+    required this.child,
+    this.borderColor,
+    this.fillColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +146,9 @@ class TechCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: fillColor ?? AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor ?? Colors.transparent),
+        border: Border.all(
+          color: borderColor ?? Colors.transparent,
+        ),
       ),
       child: child,
     );
@@ -160,9 +183,13 @@ class TechPhotoTile extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(isCircle ? 48 : 16),
+          borderRadius: BorderRadius.circular(
+            isCircle ? 48 : 16,
+          ),
           border: Border.all(
-            color: picked ? AppColors.success : AppColors.border,
+            color: picked
+                ? AppColors.success
+                : AppColors.border,
             width: picked ? 1.5 : 1,
           ),
         ),
@@ -170,7 +197,10 @@ class TechPhotoTile extends StatelessWidget {
             ? Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.file(File(imagePath!), fit: BoxFit.cover),
+                  Image.file(
+                    File(imagePath!),
+                    fit: BoxFit.cover,
+                  ),
                   Align(
                     alignment: Alignment.bottomCenter,
                     child: Container(
@@ -180,7 +210,10 @@ class TechPhotoTile extends StatelessWidget {
                       child: Text(
                         'مرفوعة',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white, fontSize: 12),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                        ),
                       ),
                     ),
                   ),
@@ -189,12 +222,23 @@ class TechPhotoTile extends StatelessWidget {
             : Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.camera_alt_outlined, color: AppColors.primary),
+                  Icon(
+                    Icons.camera_alt_outlined,
+                    color: AppColors.primary,
+                  ),
                   SizedBox(height: 6),
-                  Text(label, style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(
+                    label,
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
                   SizedBox(height: 2),
-                  Text(subtitle,
-                      style: TextStyle(color: AppColors.textSoft, fontSize: 12)),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      color: AppColors.textSoft,
+                      fontSize: 12,
+                    ),
+                  ),
                 ],
               ),
       ),
@@ -229,15 +273,28 @@ class TechStatusView extends StatelessWidget {
           CircleAvatar(
             radius: 40,
             backgroundColor: color.withValues(alpha: 0.12),
-            child: Icon(icon, color: color, size: 40),
+            child: Icon(
+              icon,
+              color: color,
+              size: 40,
+            ),
           ),
           SizedBox(height: 24),
-          Text(title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           SizedBox(height: 12),
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.textSoft, height: 1.6),
+            style: TextStyle(
+              color: AppColors.textSoft,
+              height: 1.6,
+            ),
           ),
           if (extra != null) ...[
             SizedBox(height: 16),
@@ -258,18 +315,60 @@ class TechBottomNav extends StatelessWidget {
   final int index;
   final ValueChanged<int> onTap;
 
-  TechBottomNav({required this.index, required this.onTap});
+  const TechBottomNav({
+    super.key,
+    required this.index,
+    required this.onTap,
+  });
+
+  Widget _active(IconData icon) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: 18,
+        vertical: 6,
+      ),
+      decoration: BoxDecoration(
+        color: Color(0xffe6eef0),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Icon(icon),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
-      selectedIndex: index,
-      onDestinationSelected: onTap,
-      destinations: [
-        NavigationDestination(icon: Icon(Icons.assignment_outlined), label: 'طلباتي'),
-        NavigationDestination(icon: Icon(Icons.chat_bubble_outline), label: 'رسايلي'),
-        NavigationDestination(icon: Icon(Icons.person_outline), label: 'حسابي'),
-      ],
+    return SafeArea(
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          currentIndex: index,
+          selectedItemColor: Color(0xff195b66),
+          unselectedItemColor: Color(0xff5b6b72),
+          iconSize: 28,
+          selectedFontSize: 14,
+          unselectedFontSize: 14,
+          onTap: onTap,
+          items: [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.assignment_outlined),
+              activeIcon: _active(Icons.assignment_outlined),
+              label: 'طلباتي',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.message_outlined),
+              activeIcon: _active(Icons.message_outlined),
+              label: 'رسائلي',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person_outlined),
+              activeIcon: _active(Icons.person_outlined),
+              label: 'حسابي',
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

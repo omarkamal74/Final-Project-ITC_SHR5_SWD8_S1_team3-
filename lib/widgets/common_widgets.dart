@@ -25,7 +25,11 @@ class ScreenHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
-          20, MediaQuery.of(context).padding.top + 16, 20, 20),
+        20,
+        MediaQuery.of(context).padding.top + 16,
+        20,
+        20,
+      ),
       decoration: BoxDecoration(
         color: kTeal,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
@@ -39,25 +43,26 @@ class ScreenHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold)),
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     SizedBox(height: 2),
-                    Text(subtitle,
-                        style: TextStyle(
-                            color: Color(0xffBAD3D7), fontSize: 13)),
+                    Text(
+                      subtitle,
+                      style: TextStyle(color: Color(0xffBAD3D7), fontSize: 13),
+                    ),
                   ],
                 ),
               ),
               if (trailing != null) trailing!,
             ],
           ),
-          if (bottom != null) ...[
-            SizedBox(height: 16),
-            bottom!,
-          ],
+          if (bottom != null) ...[SizedBox(height: 16), bottom!],
         ],
       ),
     );
@@ -92,18 +97,27 @@ class EmptyState extends StatelessWidget {
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                  color: Color(0xffE6EEF0), shape: BoxShape.circle),
+                color: Color(0xffE6EEF0),
+                shape: BoxShape.circle,
+              ),
               child: Icon(icon, color: kTeal, size: 28),
             ),
             SizedBox(height: 14),
-            Text(title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 16, fontWeight: FontWeight.bold, color: kInk)),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: kInk,
+              ),
+            ),
             SizedBox(height: 6),
-            Text(subtitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: kMuted)),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: kMuted),
+            ),
             if (buttonText != null) ...[
               SizedBox(height: 16),
               ElevatedButton(
@@ -111,15 +125,16 @@ class EmptyState extends StatelessWidget {
                   backgroundColor: kTeal,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 22, vertical: 12),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 onPressed: onPressed,
-                child: Text(buttonText!,
-                    style: TextStyle(
-                        fontSize: 14, fontWeight: FontWeight.bold)),
+                child: Text(
+                  buttonText!,
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                ),
               ),
             ],
           ],

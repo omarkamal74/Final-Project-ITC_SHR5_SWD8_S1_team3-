@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:final_project/models/proposal_model.dart';
 
 class ServiceRequestModel {
   final String id;
@@ -22,6 +23,8 @@ class ServiceRequestModel {
   final String technicianName;
   final int? rating;
   final String review;
+  final ProposalData? proposal;
+  final num? agreedPrice;
 
   ServiceRequestModel({
     required this.id,
@@ -40,6 +43,8 @@ class ServiceRequestModel {
     this.technicianName = '',
     this.rating,
     this.review = '',
+    this.proposal,
+    this.agreedPrice,
   });
 
   Map<String, dynamic> toMap() {
@@ -80,6 +85,8 @@ class ServiceRequestModel {
       technicianName: map['technicianName'] ?? '',
       rating: map['rating'] as int?,
       review: map['review'] ?? '',
+      proposal: ProposalData.fromMap(map['proposal']),
+      agreedPrice: map['agreedPrice'] as num?,
     );
   }
 }

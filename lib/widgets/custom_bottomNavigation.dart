@@ -24,13 +24,13 @@ class CustomBottomnavigation extends StatelessWidget {
   }
 
   Widget _active(IconData icon) => Container(
-        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-        decoration: BoxDecoration(
-          color: Color(0xffe6eef0),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Icon(icon),
-      );
+    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+    decoration: BoxDecoration(
+      color: Color(0xffe6eef0),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Icon(icon),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -60,21 +60,25 @@ class CustomBottomnavigation extends StatelessWidget {
           },
           items: [
             BottomNavigationBarItem(
-                icon: Icon(Icons.home_outlined),
-                activeIcon: _active(Icons.home_outlined),
-                label: "الرئيسية"),
+              icon: Icon(Icons.home_outlined),
+              activeIcon: _active(Icons.home_outlined),
+              label: "الرئيسية",
+            ),
             BottomNavigationBarItem(
-                icon: Icon(Icons.assignment_outlined),
-                activeIcon: _active(Icons.assignment_outlined),
-                label: 'طلباتى'),
+              icon: Icon(Icons.assignment_outlined),
+              activeIcon: _active(Icons.assignment_outlined),
+              label: 'طلباتى',
+            ),
             BottomNavigationBarItem(
-                icon: Icon(Icons.message_outlined),
-                activeIcon: _active(Icons.message_outlined),
-                label: 'رسايلى'),
+              icon: Icon(Icons.message_outlined),
+              activeIcon: _active(Icons.message_outlined),
+              label: 'رسايلى',
+            ),
             BottomNavigationBarItem(
-                icon: Icon(Icons.person_outlined),
-                activeIcon: _active(Icons.person_outlined),
-                label: 'حسابى'),
+              icon: Icon(Icons.person_outlined),
+              activeIcon: _active(Icons.person_outlined),
+              label: 'حسابى',
+            ),
           ],
         ),
       ),

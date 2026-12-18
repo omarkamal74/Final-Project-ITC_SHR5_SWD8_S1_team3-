@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:final_project/theme/app_colors.dart';
 
-// شاشة الشروط والأحكام (T02)
 class TechTermsScreen extends StatelessWidget {
   const TechTermsScreen({super.key});
 
@@ -15,7 +14,10 @@ class TechTermsScreen extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.bg,
                   border: Border(bottom: BorderSide(color: AppColors.border)),

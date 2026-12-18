@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:final_project/theme/app_colors.dart';
 import 'package:final_project/screens/technician/shared/tech_widgets.dart';
 
-
 class TechTermsScreen extends StatelessWidget {
   Widget termCard(String title, String body) {
     return Padding(
@@ -11,9 +10,15 @@ class TechTermsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+            Text(
+              title,
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+            ),
             SizedBox(height: 8),
-            Text(body, style: TextStyle(color: AppColors.textSoft, height: 1.6)),
+            Text(
+              body,
+              style: TextStyle(color: AppColors.textSoft, height: 1.6),
+            ),
           ],
         ),
       ),

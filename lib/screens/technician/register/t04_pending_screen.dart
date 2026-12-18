@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:final_project/screens/auth/login.dart';
 import 'package:flutter/material.dart';
 import 'package:final_project/theme/app_colors.dart';
@@ -29,6 +30,7 @@ class _TechPendingScreenState extends State<TechPendingScreen> {
     timer?.cancel();
     super.dispose();
   }
+
   Future<void> _askNotificationsOnce() async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
@@ -50,7 +52,7 @@ class _TechPendingScreenState extends State<TechPendingScreen> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (_) => TechnicanRequstes()),
-            (route) => route.isFirst,
+        (route) => route.isFirst,
       );
     } else if (review.result == ReviewResult.rejected) {
       Navigator.pushReplacement(
@@ -60,7 +62,7 @@ class _TechPendingScreenState extends State<TechPendingScreen> {
         ),
       );
     } else {
-            Duration wait = Duration(minutes: 10);
+      Duration wait = Duration(minutes: 10);
       DateTime? submitted = review.submittedAt;
       if (submitted != null) {
         Duration left = reviewWaitTime - DateTime.now().difference(submitted);
@@ -81,8 +83,7 @@ class _TechPendingScreenState extends State<TechPendingScreen> {
           icon: Icons.access_time,
           color: AppColors.warning,
           title: 'طلبك قيد المراجعة',
-          message:
-          'استلمنا بياناتك وهنراجعها خلال 24 ساعة. هنبلغك على الموبايل والبريد أول ما يتم القبول، وبعدها هتقدر تسجل دخول بالبريد وكلمة السر اللي اخترتهم.',
+          message: 'استلمنا بياناتك وهنراجعها خلال 24 ساعة. هنبلغك على الموبايل والبريد أول ما يتم القبول، وبعدها هتقدر تسجل دخول بالبريد وكلمة السر اللي اخترتهم.',
           buttons: [
             TechButton(
               text: 'تواصل مع الدعم',
@@ -98,7 +99,7 @@ class _TechPendingScreenState extends State<TechPendingScreen> {
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (_) => Login()),
-                      (route) => false,
+                  (route) => false,
                 );
               },
             ),

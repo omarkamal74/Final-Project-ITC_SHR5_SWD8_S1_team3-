@@ -19,17 +19,17 @@ class DataRepository {
         .where(field, isEqualTo: uid)
         .snapshots()
         .map((snap) {
-      final list = <ServiceRequestModel>[];
-      for (final d in snap.docs) {
-        try {
-          list.add(ServiceRequestModel.fromMap(d.data(), d.id));
-        } catch (e) {
-          debugPrint('Skipped bad request ${d.id}: $e');
-        }
-      }
-      list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      return list;
-    });
+          final list = <ServiceRequestModel>[];
+          for (final d in snap.docs) {
+            try {
+              list.add(ServiceRequestModel.fromMap(d.data(), d.id));
+            } catch (e) {
+              debugPrint('Skipped bad request ${d.id}: $e');
+            }
+          }
+          list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+          return list;
+        });
   }
 
   static Stream<List<ServiceRequestModel>> clientRequests() =>
@@ -47,18 +47,27 @@ class DataRepository {
         .where(isTechnician ? 'technician_id' : 'client_id', isEqualTo: uid)
         .snapshots()
         .map((snap) {
-      final list = snap.docs
-          .map((d) =>
-              ChatModel.fromMap(d.data(), d.id, isTechnician: isTechnician))
-          .toList();
-      list.sort((a, b) => (b.lastMessageAt ?? DateTime(2000))
-          .compareTo(a.lastMessageAt ?? DateTime(2000)));
-      return list;
-    });
+          final list = snap.docs
+              .map(
+                (d) => ChatModel.fromMap(
+                  d.data(),
+                  d.id,
+                  isTechnician: isTechnician,
+                ),
+              )
+              .toList();
+          list.sort(
+            (a, b) => (b.lastMessageAt ?? DateTime(2000)).compareTo(
+              a.lastMessageAt ?? DateTime(2000),
+            ),
+          );
+          return list;
+        });
   }
 
-  static Stream<List<NotificationModel>> notifications(
-      {required bool isTechnician}) {
+  static Stream<List<NotificationModel>> notifications({
+    required bool isTechnician,
+  }) {
     final uid = _uid;
     if (uid == null) return Stream.value(<NotificationModel>[]);
 
@@ -68,11 +77,11 @@ class DataRepository {
         .collection('notifications')
         .snapshots()
         .map((snap) {
-      final list = snap.docs
-          .map((d) => NotificationModel.fromMap(d.data(), d.id))
-          .toList();
-      list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      return list;
-    });
+          final list = snap.docs
+              .map((d) => NotificationModel.fromMap(d.data(), d.id))
+              .toList();
+          list.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+          return list;
+        });
   }
 }

@@ -79,15 +79,15 @@ class Technicains extends StatelessWidget{
               dividerColor: Colors.transparent,
               labelColor: Color(0xff195b66),
               tabs: [
-                TabItem(text: "خدمات اخرى"),
-                TabItem(text: "تنظيف"),
-                TabItem(text: "أجهزة منزلية"),
-                TabItem(text: "نقاشة ودهانات"),
-                TabItem(text: "نجارة"),
-                TabItem(text: "كهرباء"),
-                TabItem(text: "سباكة"),
-                TabItem(text: "تكييف وتبريد"),
-                TabItem(text: "كل الخدمات"),
+                TabItem(text: "خدمات اخرى",index: 0),
+                TabItem(text: "تنظيف",index: 1),
+                TabItem(text: "أجهزة منزلية",index: 2),
+                TabItem(text: "نقاشة ودهانات",index: 3),
+                TabItem(text: "نجارة",index: 4),
+                TabItem(text: "كهرباء",index: 5),
+                TabItem(text: "سباكة",index: 6),
+                TabItem(text: "تكييف وتبريد",index: 7),
+                TabItem(text: "كل الخدمات",index: 8),
        
               ],
             ),
@@ -146,9 +146,9 @@ class Technicains extends StatelessWidget{
               dividerColor: Colors.transparent,
               labelColor: Color(0xff195b66),
               tabs: [
-                TabItem(text: "الأقل سعرا",),
-                TabItem(text: "الأعلى تقييما",),
-                TabItem(text: "الكل",),
+                TabItem(text: "الأقل سعرا",index: 0),
+                TabItem(text: "الأعلى تقييما",index: 1),
+                TabItem(text: "الكل",index: 2),
             
               ]
             ),
@@ -196,8 +196,17 @@ class Technicains extends StatelessWidget{
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.star,size: 16,color: Color(0xffd9822b),),
-                                    Text("4.9(140)",style: TextStyle(color: Color(0xffd9822b)),),
+                                    Icon(
+                                      Icons.star,
+                                      size: 16,
+                                      color: Color(0xffd9822b),
+                                    ),
+                                    Text(
+                                      technician.ratingCount != null && technician.ratingCount! > 0
+                                          ? '${technician.averageRating.toStringAsFixed(1)} (${technician.ratingCount!.toInt()})'
+                                          : 'جديد',
+                                      style: TextStyle(color: Color(0xffd9822b)),
+                                    ),
                                     Text(technician.hourlyPrice == null ? " . بالأتفاق" 
                                     : ' . ${technician.hourlyPrice?.toStringAsFixed(0)} ج/ساعة',
                                     textAlign: TextAlign.center,

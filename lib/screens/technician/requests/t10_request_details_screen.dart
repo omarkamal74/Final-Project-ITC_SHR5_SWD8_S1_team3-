@@ -12,8 +12,6 @@ import 'package:final_project/theme/app_colors.dart';
 
 String _initial(String name) => name.isEmpty ? '؟' : name.substring(0, 1);
 
-// ================= T10: تفاصيل الطلب =================
-
 int _progressIndex(String status) {
   switch (status) {
     case 'pending':
@@ -38,24 +36,53 @@ Widget _timelineRow(String label, int index, int progress) {
   final Color dotColor = done
       ? AppColors.success
       : current
-      ? AppColors.warning
-      : AppColors.border;
+          ? AppColors.warning
+          : Color(0xffCBD5E1);
 
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
+    padding: EdgeInsets.only(bottom: index == 4 ? 0 : 8),
     child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 12,
-          height: 12,
-          decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+        Column(
+          children: [
+            Container(
+              width: 18,
+              height: 18,
+              decoration: BoxDecoration(
+                color: (done || current) ? dotColor : Colors.white,
+                shape: BoxShape.circle,
+                border: Border.all(color: dotColor, width: 1.5),
+              ),
+              child: done
+                  ? Icon(Icons.check, size: 12, color: Colors.white)
+                  : null,
+            ),
+            if (index != 4)
+              Container(
+                width: 1.5,
+                height: 24,
+                color: done ? AppColors.success : Color(0xffCBD5E1),
+              ),
+          ],
         ),
-        const SizedBox(width: 10),
-        Text(
-          label,
-          style: TextStyle(
-            fontWeight: (done || current) ? FontWeight.w700 : FontWeight.w400,
-            color: (done || current) ? AppColors.text : AppColors.textSoft,
+        SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(top: 1),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.5,
+                fontWeight: (done || current)
+                    ? FontWeight.w700
+                    : FontWeight.w400,
+                color: (done || current)
+                    ? AppColors.text
+                    : AppColors.textSoft,
+              ),
+            ),
           ),
         ),
       ],
@@ -90,8 +117,10 @@ class _TechRequestDetailsScreenState extends State<TechRequestDetailsScreen> {
   }
 
   Future<void> _decline() async {
-    final reason =
-    await showRejectReasonSheet(context, widget.request.requestNumber);
+    final reason = await showRejectReasonSheet(
+      context,
+      widget.request.requestNumber,
+    );
     if (reason == null || !mounted) return;
     setState(() => _busy = true);
     try {
@@ -124,148 +153,231 @@ class _TechRequestDetailsScreenState extends State<TechRequestDetailsScreen> {
     );
   }
 
+  Widget _detail(String label, String value) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 9),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 95,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.6,
+                color: AppColors.textSoft,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: TextStyle(
+                fontSize: 16,
+                height: 1.7,
+                color: AppColors.text,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final r = widget.request;
     final info = statusInfo(r.status);
     final pending = r.status == 'pending';
     final progress = _progressIndex(r.status);
+    final clientName = r.clientName.isEmpty ? 'العميل' : r.clientName;
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.bg,
-        appBar: AppBar(
-          backgroundColor: AppColors.bg,
-          elevation: 0,
-          foregroundColor: AppColors.text,
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+        backgroundColor: Color(0xffF6F9F9),
+        body: SafeArea(
+          child: ListView(
+            padding: EdgeInsets.fromLTRB(16, 4, 16, 30),
             children: [
-              Text(
-                'تفاصيل الطلب',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text,
-                ),
-              ),
-              Text(
-                'طلب #${r.requestNumber}',
-                style: TextStyle(fontSize: 12, color: AppColors.textSoft),
-              ),
-            ],
-          ),
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (pending) ...[
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppColors.gold.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        'طلب جديد',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
+              Padding(
+                padding: EdgeInsets.only(bottom: 8, top: 20),
+                child: Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => Navigator.maybePop(context),
+                      child: Container(
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Color(0xffEDF1F3)),
+                        ),
+                        child: Icon(
+                          Icons.arrow_forward,
+                          size: 20,
                           color: AppColors.text,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'راجع التفاصيل وقرّر تقبل ولا لأ',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textSoft,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-
-              TechCard(
-                child: Row(
-                  children: [
-                    OutlinedButton(
-                      onPressed: _openChat,
-                      child: const Text('شات'),
                     ),
-                    const Spacer(),
-                    InkWell(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => TechCustomerInfoScreen(request: r),
+                    SizedBox(width: 14),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'تفاصيل الطلب',
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.text,
+                          ),
                         ),
+                        SizedBox(height: 5),
+                        Text(
+                          'طلب #${r.requestNumber}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.textSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 18),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                decoration: BoxDecoration(
+                  color: info.bg,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      info.label,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: info.color,
                       ),
-                      child: Row(
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                'العميل: ${r.clientName}',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.text,
-                                ),
-                              ),
-                              Text(
-                                '${r.city}، ${r.governorate}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppColors.textSoft,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(width: 10),
-                          CircleAvatar(
-                            backgroundColor: AppColors.gold,
-                            child: Text(
-                              _initial(r.clientName),
-                              style: TextStyle(color: AppColors.primary),
-                            ),
-                          ),
-                        ],
+                    ),
+                    SizedBox(height: 5),
+                    Text(
+                      pending
+                          ? 'راجع تفاصيل الطلب وحدد إذا كنت هتقدر تنفذه.'
+                          : 'تابع حالة الطلب وتواصل مع العميل من خلال الشات.',
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.6,
+                        color: info.color,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
-
-              TechCard(
+              SizedBox(height: 18),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Color(0xffEDF1F3)),
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 26,
+                      backgroundColor: Color(0xffE6F0F1),
+                      child: Text(
+                        _initial(clientName),
+                        style: TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 14),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => TechCustomerInfoScreen(request: r),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'العميل: $clientName',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.text,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              '${r.city}، ${r.governorate}',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: AppColors.textSoft,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!pending)
+                      GestureDetector(
+                        onTap: _openChat,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            'شات',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 18),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Color(0xffEDF1F3)),
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'حالة الطلب',
                       style: TextStyle(
-                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                         color: AppColors.text,
                       ),
                     ),
-                    Text(
-                      info.label,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: info.color,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 20),
                     _timelineRow('تم إرسال الطلب', 0, progress),
                     _timelineRow('قبول الفني', 1, progress),
                     _timelineRow('الاتفاق', 2, progress),
@@ -274,39 +386,77 @@ class _TechRequestDetailsScreenState extends State<TechRequestDetailsScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
-
-              TechCard(
+              SizedBox(height: 18),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Color(0xffEDF1F3)),
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'المشكلة',
+                      'تفاصيل الطلب',
                       style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textSoft,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.text,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      r.problemDescription,
-                      style: TextStyle(height: 1.5, color: AppColors.text),
-                    ),
+                    SizedBox(height: 18),
+                    _detail('المشكلة', r.problemDescription),
+                    _detail('العنوان', '${r.address}، ${r.city}، ${r.governorate}'),
+                    _detail('الموعد', formatVisit(r.visitDate, r.visitTime)),
                   ],
                 ),
               ),
-
               if (pending) ...[
-                const SizedBox(height: 20),
-                TechButton(
-                  text: 'قبول الطلب',
-                  onPressed: _busy ? () {} : _accept,
+                SizedBox(height: 22),
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: _busy ? null : _accept,
+                    child: Text(
+                      'قبول الطلب',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 12),
-                TechButton(
-                  text: 'اعتذار',
-                  style: TechButtonStyle.outline,
-                  onPressed: _busy ? () {} : _decline,
+                SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(color: Color(0xffEDF1F3)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: _busy ? null : _decline,
+                    child: Text(
+                      'اعتذار',
+                      style: TextStyle(
+                        color: Color(0xffC0392B),
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ],
@@ -317,16 +467,14 @@ class _TechRequestDetailsScreenState extends State<TechRequestDetailsScreen> {
   }
 }
 
-// ================= T11: سبب الاعتذار =================
-
-Future<String?> showRejectReasonSheet(BuildContext context, int requestNumber) {
+Future<String?> showRejectReasonSheet(
+  BuildContext context,
+  int requestNumber,
+) {
   return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-    ),
+    backgroundColor: Colors.transparent,
     builder: (_) => _RejectReasonSheet(requestNumber: requestNumber),
   );
 }
@@ -362,38 +510,61 @@ class _RejectReasonSheetState extends State<_RejectReasonSheet> {
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
-      child: Padding(
+      child: Container(
         padding: EdgeInsets.only(
-          left: 16,
-          right: 16,
-          top: 20,
-          bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+          left: 20,
+          right: 20,
+          top: 24,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+        ),
+        decoration: BoxDecoration(
+          color: Color(0xffF6F9F9),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Center(
+              child: Container(
+                width: 42,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: Color(0xffCBD5E1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+            SizedBox(height: 22),
             Text(
               'سبب الاعتذار',
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 5),
             Text(
               'طلب #${widget.requestNumber}',
               style: TextStyle(color: AppColors.textSoft, fontSize: 13),
             ),
-            const SizedBox(height: 16),
-            TechField(
-              label: 'اكتب السبب',
-              hint: 'اكتب سبب الاعتذار',
-              controller: _controller,
-              maxLines: 3,
+            SizedBox(height: 18),
+            Container(
+              padding: EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: Color(0xffE2E8F0)),
+              ),
+              child: TechField(
+                label: 'اكتب السبب',
+                hint: 'اكتب سبب الاعتذار',
+                controller: _controller,
+                maxLines: 3,
+              ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 18),
             TechButton(text: 'إرسال', onPressed: _send),
           ],
         ),
@@ -401,8 +572,6 @@ class _RejectReasonSheetState extends State<_RejectReasonSheet> {
     );
   }
 }
-
-// ================= T12: بيانات العميل =================
 
 class _ClientStats {
   final int completed;
@@ -429,7 +598,6 @@ class _TechCustomerInfoScreenState extends State<TechCustomerInfoScreen> {
     _statsFuture = _loadStats();
   }
 
-  // بيحسب الطلبات بين الفني ده والعميل ده بس، لأن القواعد مش بتسمح بقراءة طلبات غيره
   Future<_ClientStats> _loadStats() async {
     final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
     final snap = await FirebaseFirestore.instance
@@ -446,22 +614,38 @@ class _TechCustomerInfoScreenState extends State<TechCustomerInfoScreen> {
     return _ClientStats(completed: completed, total: snap.docs.length);
   }
 
-  Widget _statBox(String value, String label) {
+  Widget _statBox(String value, String label, IconData icon) {
     return Expanded(
-      child: TechCard(
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: Color(0xffEDF1F3)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.035),
+              blurRadius: 14,
+              offset: Offset(0, 5),
+            ),
+          ],
+        ),
         child: Column(
           children: [
+            Icon(icon, color: AppColors.primary, size: 23),
+            SizedBox(height: 10),
             Text(
               value,
               style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
                 color: AppColors.text,
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 5),
             Text(
               label,
+              textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textSoft, fontSize: 12),
             ),
           ],
@@ -478,73 +662,217 @@ class _TechCustomerInfoScreenState extends State<TechCustomerInfoScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: AppColors.bg,
-        appBar: AppBar(
-          title: Text(
-            'بيانات العميل',
-            style: TextStyle(color: AppColors.text),
-          ),
-          backgroundColor: AppColors.bg,
-          elevation: 0,
-          foregroundColor: AppColors.text,
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
+        backgroundColor: Color(0xffF6F9F9),
+        body: SafeArea(
           child: Column(
             children: [
-              TechCard(
-                child: Column(
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.fromLTRB(20, 12, 20, 18),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(24),
+                    bottomRight: Radius.circular(24),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0x0A000000),
+                      blurRadius: 12,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Row(
                   children: [
-                    CircleAvatar(
-                      radius: 36,
-                      backgroundColor: AppColors.gold,
-                      child: Text(
-                        _initial(name),
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w700,
+                    InkWell(
+                      onTap: () => Navigator.pop(context),
+                      borderRadius: BorderRadius.circular(14),
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Color(0xffF6F9F9),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Color(0xffE2E8F0)),
+                        ),
+                        child: Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 18,
                           color: AppColors.primary,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Text(
-                      name,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.text,
+                    SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        'بيانات العميل',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.text,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${r.city}، ${r.governorate}',
-                      style: TextStyle(color: AppColors.textSoft, fontSize: 13),
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: Color(0xffEAF4F6),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        Icons.person_outline_rounded,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
-              FutureBuilder<_ClientStats>(
-                future: _statsFuture,
-                builder: (context, snap) {
-                  final s = snap.data;
-                  return Row(
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Column(
                     children: [
-                      _statBox(s == null ? '-' : '${s.completed}', 'خدمات مكتملة'),
-                      const SizedBox(width: 8),
-                      _statBox(s == null ? '-' : '${s.total}', 'إجمالي الطلبات'),
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(vertical: 28),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(color: Color(0xffEDF1F3)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.035),
+                              blurRadius: 14,
+                              offset: Offset(0, 5),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Color(0xffDCEAEC),
+                                  width: 2,
+                                ),
+                              ),
+                              child: CircleAvatar(
+                                radius: 39,
+                                backgroundColor: Color(0xffE6F0F1),
+                                child: Text(
+                                  _initial(name),
+                                  style: TextStyle(
+                                    fontSize: 27,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 14),
+                            Text(
+                              name,
+                              style: TextStyle(
+                                fontSize: 19,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.text,
+                              ),
+                            ),
+                            SizedBox(height: 7),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.location_on_outlined,
+                                  size: 16,
+                                  color: AppColors.textSoft,
+                                ),
+                                SizedBox(width: 4),
+                                Text(
+                                  '${r.city}، ${r.governorate}',
+                                  style: TextStyle(
+                                    color: AppColors.textSoft,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 18),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          'ملخص التعاملات',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.text,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 12),
+                      FutureBuilder<_ClientStats>(
+                        future: _statsFuture,
+                        builder: (context, snap) {
+                          final s = snap.data;
+                          return Row(
+                            children: [
+                              _statBox(
+                                s == null ? '-' : '${s.completed}',
+                                'خدمات مكتملة',
+                                Icons.task_alt_rounded,
+                              ),
+                              SizedBox(width: 12),
+                              _statBox(
+                                s == null ? '-' : '${s.total}',
+                                'إجمالي الطلبات',
+                                Icons.receipt_long_outlined,
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      SizedBox(height: 18),
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Color(0xffEAF4F6),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: Color(0xffD5E7E9)),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.lock_outline_rounded,
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                'رقم التليفون مخفي، والتواصل من الشات بس.',
+                                style: TextStyle(
+                                  color: AppColors.primary,
+                                  fontSize: 13,
+                                  height: 1.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Spacer(),
                     ],
-                  );
-                },
+                  ),
+                ),
               ),
-              const SizedBox(height: 16),
-              Text(
-                'رقم التليفون مخفي، والتواصل من الشات بس.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.textSoft, fontSize: 13),
-              ),
-              const Spacer(),
             ],
           ),
         ),
@@ -557,13 +885,13 @@ class _TechCustomerInfoScreenState extends State<TechCustomerInfoScreen> {
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => TechnicanMessages()),
-                    (route) => route.isFirst,
+                (route) => route.isFirst,
               );
             } else {
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => TechAccountScreen()),
-                    (route) => route.isFirst,
+                (route) => route.isFirst,
               );
             }
           },

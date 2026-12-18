@@ -1,5 +1,5 @@
-
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 class MovingDots extends StatefulWidget {
@@ -29,7 +29,6 @@ class _MovingDotsState extends State<MovingDots>
 
   Future<void> animateDots() async {
     while (mounted) {
-      // من الأولى للتالتة
       for (int i = 0; i < 3; i++) {
         if (!mounted) return;
 
@@ -41,7 +40,6 @@ class _MovingDotsState extends State<MovingDots>
         await controller.reverse();
       }
 
-      // الرجوع من التالتة للأولى
       for (int i = 1; i >= 0; i--) {
         if (!mounted) return;
 
@@ -59,20 +57,15 @@ class _MovingDotsState extends State<MovingDots>
     return AnimatedBuilder(
       animation: controller,
       builder: (context, child) {
-        double scale = activeDot == index
-            ? 1 + (controller.value * 0.12)
-            : 1;
+        double scale = activeDot == index ? 1 + (controller.value * 0.12) : 1;
 
-        return Transform.scale(
-          scale: scale,
-          child: child,
-        );
+        return Transform.scale(scale: scale, child: child);
       },
       child: Container(
         width: 6,
         height: 6,
         decoration: BoxDecoration(
-          color: Colors.white70, // استبدليها بلون التيكست عندك
+          color: Colors.white70,
           shape: BoxShape.circle,
         ),
       ),

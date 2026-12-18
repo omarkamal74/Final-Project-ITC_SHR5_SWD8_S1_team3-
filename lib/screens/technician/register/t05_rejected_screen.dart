@@ -10,10 +10,7 @@ class TechRejectedScreen extends StatelessWidget {
   final TechRegisterData? data;
   final String reason;
 
-  TechRejectedScreen({
-    this.data,
-    this.reason = '',
-  });
+  TechRejectedScreen({this.data, this.reason = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +19,7 @@ class TechRejectedScreen extends StatelessWidget {
         : reason;
 
     return Scaffold(
-      backgroundColor: Color(0xfff6f9f9), 
+      backgroundColor: Color(0xfff6f9f9),
       body: SafeArea(
         child: TechStatusView(
           icon: Icons.error_outline,
@@ -37,7 +34,10 @@ class TechRejectedScreen extends StatelessWidget {
               children: [
                 Text(
                   'سبب الرفض',
-                  style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.danger),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.danger,
+                  ),
                 ),
                 SizedBox(height: 8),
                 Text(shownReason),
@@ -68,7 +68,7 @@ class TechRejectedScreen extends StatelessWidget {
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (_) => Login()),
-                      (route) => false,
+                  (route) => false,
                 );
               },
             ),

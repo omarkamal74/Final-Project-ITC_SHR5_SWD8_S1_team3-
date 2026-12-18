@@ -17,7 +17,11 @@ Future<void> showNotificationPermissionDialog(BuildContext context) {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.notifications_none, size: 40, color: AppColors.primary),
+              Icon(
+                Icons.notifications_none,
+                size: 40,
+                color: AppColors.primary,
+              ),
               const SizedBox(height: 12),
               Text(
                 'السماح لإصلاحك بإرسال إشعارات إليك؟',
