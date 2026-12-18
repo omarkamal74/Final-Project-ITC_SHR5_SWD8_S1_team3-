@@ -17,7 +17,7 @@
 
 <br />
 
-[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing)
+[**Figma Design (55 Screens)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**Demo Video (Drive)**](Screen%20Record.mp4) &nbsp;|&nbsp;
 
 </div>
 
@@ -114,3 +114,134 @@
     </tr>
     <tr>
       <td align="center">03</td>
+      <td>تثبيت السعر والموعد عبر اتفاق يوافق عليه الطرفان.</td>
+    </tr>
+    <tr>
+      <td align="center">04</td>
+      <td>حماية المستخدمين بمراجعة حسابات الفنيين وإخفاء العنوان حتى القبول.</td>
+    </tr>
+  </tbody>
+</table>
+
+### 2.3 Proposed Solution
+**Request** (وصف المشكلة) ➔ **Agree** (محادثة واعتماد السعر والوقت) ➔ **Follow** (تتبع الحالة) ➔ **Rate** (تأكيد ومراجعة).
+
+---
+
+## Chapter 3: Analysis
+
+### 3.1 Functional Requirements
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="12%" align="left">ID</th>
+      <th width="88%" align="left">Requirement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>FR-01</code></td>
+      <td>تسجيل ودخول العميل بالبريد أو Google واستعادة كلمة المرور</td>
+    </tr>
+    <tr>
+      <td><code>FR-02</code></td>
+      <td>تسجيل الفني بالبيانات، التخصص، السعر، المدن، وصور البطاقة</td>
+    </tr>
+    <tr>
+      <td><code>FR-03</code></td>
+      <td>مراجعة حساب الفني (<code>pending</code> / <code>accepted</code> / <code>rejected</code> مع السبب)</td>
+    </tr>
+    <tr>
+      <td><code>FR-04</code></td>
+      <td>تصفح وبحث الفنيين حسب الخدمة والمنطقة والفرز بالأقل سعراً</td>
+    </tr>
+    <tr>
+      <td><code>FR-05</code></td>
+      <td>عرض ملف الفني والتقييمات ومراجعات العملاء</td>
+    </tr>
+    <tr>
+      <td><code>FR-06</code></td>
+      <td>إرسال طلب خدمة مع الوصف، العنوان، والموعد</td>
+    </tr>
+    <tr>
+      <td><code>FR-07</code></td>
+      <td>قبول أو رفض الطلب من الفني</td>
+    </tr>
+    <tr>
+      <td><code>FR-08</code></td>
+      <td>محادثة فورية داخل التطبيق بعد القبول</td>
+    </tr>
+    <tr>
+      <td><code>FR-09</code></td>
+      <td>اقتراح السعر والمدة والموعد وموافقة العميل أو رفضه</td>
+    </tr>
+    <tr>
+      <td><code>FR-10</code></td>
+      <td>تتبع حالة الطلب حتى الإتمام</td>
+    </tr>
+    <tr>
+      <td><code>FR-11</code></td>
+      <td>تأكيد الإتمام وتقييم الفني</td>
+    </tr>
+    <tr>
+      <td><code>FR-12</code></td>
+      <td>إشعارات داخلية، إلغاء، إتاحة الفني، ودعم فني</td>
+    </tr>
+  </tbody>
+</table>
+
+### 3.2 Non-Functional Requirements
+
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="12%" align="left">ID</th>
+      <th width="20%" align="left">Category</th>
+      <th width="68%" align="left">Requirement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>NFR-01</code></td>
+      <td>Usability</td>
+      <td>واجهة عربية <code>RTL</code> بألوان واضحة للحالات</td>
+    </tr>
+    <tr>
+      <td><code>NFR-02</code></td>
+      <td>Consistency</td>
+      <td>نظام تصميم موحد (ألوان، خط Cairo، مسافات، أيقونات)</td>
+    </tr>
+    <tr>
+      <td><code>NFR-03</code></td>
+      <td>Privacy</td>
+      <td>إظهار العنوان الكامل للفني بعد القبول فقط</td>
+    </tr>
+    <tr>
+      <td><code>NFR-04</code></td>
+      <td>Trust</td>
+      <td>مراجعة هوية الفني قبل ظهوره للعملاء</td>
+    </tr>
+    <tr>
+      <td><code>NFR-05</code></td>
+      <td>Portability</td>
+      <td>كود Flutter واحد لـ Android و iOS</td>
+    </tr>
+    <tr>
+      <td><code>NFR-06</code></td>
+      <td>Maintainability</td>
+      <td>ترقيم <code>C01–C29</code> و <code>T01–T26</code> بمكونات قابلة لإعادة الاستخدام</td>
+    </tr>
+  </tbody>
+</table>
+
+### 3.3 & 3.4 Diagrams
+- **Use Case Diagram (Page 7):** `assets/booklet/use-case.png`
+- **Firestore Data Model (Page 8):** `assets/booklet/data-model.png` — Collections: `users`, `technicians`, `Requests`, `Counters` (Transaction), `chats`, `support_messages`.
+
+---
+
+## Chapter 4: Design
+
+### 4.1 Architecture & Design System
+- **
