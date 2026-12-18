@@ -1,108 +1,121 @@
-Eslahak — Home Maintenance Services & Technician Booking App
-<p align="center">
-  <strong>Connecting customers with trusted home-maintenance technicians in Egypt.</strong>
-</p>Eslahak is a Flutter mobile application that brings customers and home-maintenance technicians together in one place. Customers can explore services, find technicians, submit service requests, chat, agree on the price and appointment, follow the job, and rate the technician after completion.
+<div align="center"><img src="https://img.shields.io/badge/ESLAHAK-Home%20Maintenance-176B70?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Eslahak logo" />Eslahak
+Home Maintenance Services & Technician Booking App
+Find trusted technicians. Agree on the details. Follow every order.
 
-The app supports two connected experiences:
-- Customer: discover technicians and manage service requests.
-- Technician: manage the account, receive requests, send offers, and update job progress.
-Project Information
-Item	Details
-Project	Eslahak
-Type	Home Maintenance Services & Technician Booking App
-Program	Digital Egypt Pioneers Initiative (DEPI) — Round 5
-Executed by	Information Technology College (ITC)
-Track	Cross Platform Mobile App Development
-Group	SHR5_SWD8_S1
-Team	Team 3
-Supervisor	Eng. Salma Yehia
-Date	December 2026
-The Problem
-Finding a reliable home-maintenance technician often depends on personal recommendations. Customers may not know the available technicians, the expected price, or the job status before the visit. Technicians also need a clear way to receive and manage customer requests.
-Our Solution
-Eslahak provides a shared platform where customers can find technicians and agree on service details before the visit. Both sides can follow the request until the work is completed.
-How It Works
-1. Choose a service — Browse the available home-maintenance categories.
-2. Pick a technician — Explore technician profiles and compare relevant details.
-3. Send a request — Describe the problem and provide the required visit details.
-4. Chat and agree — Discuss the job and approve the proposed price and appointment.
-5. Follow the job — Track updates to the request status.
-6. Confirm and rate — Confirm completion and review the technician.
-Key Features
-- Customer registration and sign-in using email or Google.
-- Technician registration and account review.
-- Eight home-maintenance service categories.
-- Technician search and filtering by service and area.
-- Technician profiles, ratings, and customer reviews.
-- Service requests with problem details and visit information.
-- In-app chat after a request is accepted.
-- Price, duration, and appointment proposals.
-- Customer approval or rejection of a proposal.
-- Order-status updates and in-app notifications.
-- Customer confirmation and technician rating.
-- Order lists, account editing, technician availability, and support messages.
-- Arabic interface with right-to-left (RTL) layout.
-Screens & Design
-The Figma design contains 55 screens:
-- 29 customer screens.
-- 26 technician screens.
-The interface uses a consistent design system, Cairo typography, Tabler icons, rounded cards, and a teal primary color.
-Technologies Used
-Area	Technologies
-Mobile framework	Flutter
-Programming language	Dart
-State management	flutter_bloc (Cubit)
+
+
+
+
+
+
+DEPI Graduation Project · Round 5 · Team 3
+</div>✦ About the Project
+Eslahak is a cross-platform mobile application designed to make home maintenance easier and more reliable in Egypt. It connects customers with home-maintenance technicians through one platform where customers can discover technicians, request services, discuss the job, agree on price and appointment, and follow the order until completion.
+
+The application provides two connected experiences:
+- Customer App — Find technicians, request services, communicate, and track orders.
+- Technician App — Manage a technician profile, receive requests, submit offers, and update job progress.
+◈ The Challenge
+Finding a reliable technician can depend on personal recommendations. Customers may not know who is available, how much a service will cost, or what is happening after submitting a request. Technicians also need a clear way to organise and follow customer requests.
+◈ What Eslahak Provides
+Eslahak brings the process into one place:
+Discover	Request	Agree	Track
+Find a suitable technician	Describe the maintenance issue	Confirm price and appointment	Follow the order status
+✦ Main Features
+- Account Management — Customer sign-up and sign-in using email or Google.
+- Technician Registration — Submit technician information for account review.
+- Service Categories — Browse eight home-maintenance service categories.
+- Search & Filters — Find technicians by service and area, with price sorting.
+- Technician Profiles — View profile information, ratings, and customer reviews.
+- Service Requests — Submit the problem description and visit details.
+- In-App Chat — Communicate after the technician accepts the request.
+- Price Proposals — Technician suggests price, duration, and appointment; customer can approve or reject.
+- Order Tracking — Follow status updates through the service lifecycle.
+- Completion & Reviews — Confirm the completed service and rate the technician.
+- Notifications & Support — Receive in-app updates and send support messages.
+⟡ Application Design
+The project design includes 55 Figma screens:
+Customer Experience	Technician Experience
+29 screens	26 screens
+The interface is designed in Arabic with a right-to-left layout, a consistent visual system, Cairo typography, Tabler icons, rounded components, and a teal primary color.
+<div align="center">
+</div>⚙️ Tech Stack
+Layer	Tools
+Mobile Development	Flutter, Dart
+State Management	flutter_bloc (Cubit)
 Authentication	Firebase Authentication, Google Sign-In
-Database	Cloud Firestore
-UI and typography	Material UI, google_fonts (Cairo)
+Cloud Database	Cloud Firestore
+UI & Typography	Material UI, Google Fonts (Cairo)
 Icons	Tabler Icons
-Device features	image_picker, firebase_messaging
-Design and prototype	Figma, HTML
-Architecture Overview
-The application is organised into layers:
-1. Presentation: screens and reusable widgets for customers and technicians.
-2. State Management: Cubits manage and provide application state.
-3. Services & Repository: authentication, Firebase operations, requests, and data access.
-4. Backend: Firebase Authentication, Google Sign-In, and Cloud Firestore real-time data.
-Team Members & Contributions
-#	Team Member	Role
-1	Omar Kamal Abdelhamid	Team Leader · Lists & Account Screens
-2	Nour Elsayed Mosleh	Design System & Final Integration
-3	Ahd Elsaid Mahmoud	Order Details & Tracking
-4	Mohamed Attia Mohamed	Technician Onboarding & Requests
-5	Ahmed Osama Sabry	Agreement & Job Execution
-Getting Started
-Prerequisites
+Device Features	image_picker, firebase_messaging
+UI/UX & Prototype	Figma, HTML
+⌘ Architecture
+The application follows a layered structure to keep the code organised and easier to maintain.
+Presentation Layer
+       │
+       ▼
+State Management
+   Cubit / flutter_bloc
+       │
+       ▼
+Services & Repository
+       │
+       ▼
+Firebase
+(Authentication · Cloud Firestore)
+- Presentation: Screens and reusable widgets for customers and technicians.
+- State Management: Cubits handle application state and screen updates.
+- Services & Repository: Handle authentication, requests, and data operations.
+- Firebase: Provides authentication and real-time cloud data.
+👥 Team
+<div align="center">Member	Name	Responsibility
+User 3	Omar Kamal Abdelhamid	Team Leader · Lists & Account Screens
+User 1	Nour Elsayed Mosleh	Design System & Final Integration
+User 2	Ahd Elsaid Mahmoud	Order Details & Tracking
+User 4	Mohamed Attia Mohamed	Technician Onboarding & Requests
+User 5	Ahmed Osama Sabry	Agreement & Job Execution
+Supervised by Eng. Salma Yehia
+</div>🚀 Getting Started
+Requirements
+Before running the project, make sure you have:
 - Flutter SDK installed.
 - Dart SDK (included with Flutter).
-- Android Studio or VS Code.
-- A Firebase project configured for the application.
-Run Locally
-1. Clone the repository:
-   git clone <REPOSITORY_URL>
-2. Open the project directory:
-   cd <PROJECT_DIRECTORY>
-3. Install the dependencies:
-   flutter pub get
-4. Configure Firebase for your target platform using the official FlutterFire setup instructions. Make sure the required Firebase configuration files are available in the project.
-5. Run the application:
-   flutter run
-Note: Firebase configuration is required for features that use Authentication and Cloud Firestore. Do not commit private keys or sensitive configuration credentials to a public repository.
+- Android Studio or Visual Studio Code.
+- A configured Firebase project.
+Installation
+1. Clone the repository
+git clone <REPOSITORY_URL>
+2. Open the project folder
+cd <PROJECT_DIRECTORY>
+3. Install packages
+flutter pub get
+4. Configure Firebase
 
-Project Status
-The project demonstrates the main customer-to-technician order flow, from discovering a technician to completing and rating a service. The project booklet identifies the following items as future work:
-- Uploading photos and identity images to cloud storage.
-- Sorting technicians by rating.
-- Automated Flutter tests.
-- Push notifications and an admin screen for technician reviews.
-- Testing with real customers and technicians.
-- More service categories, in-app payments, and a commission model.
-Project Links
-- Figma Design: Eslahak — Figma
-- Demo Video: Project Demo
-Acknowledgements
-We would like to thank Eng. Salma Yehia, the Information Technology College (ITC), and the Digital Egypt Pioneers Initiative (DEPI) for their guidance and support throughout this graduation project.
-<p align="center">
-  <strong>ESLAHAK — Making home maintenance easier.</strong><br>
-  DEPI Round 5 · Cross Platform Mobile App Development · Team 3 · 2026
-</p>
+Set up Firebase for your target platform and add the required configuration files. Follow the official FlutterFire documentation.
+
+5. Run the application
+flutter run
+Important: Firebase configuration is required for authentication and Firestore features. Never publish private keys or sensitive credentials in a public repository.
+
+🧪 Testing
+The project booklet documents 15 prototype flow checks, all of which passed. These checks covered registration, technician approval, service requests, privacy, order flow, proposals, completion, ratings, and exception handling.
+
+Automated Flutter application tests are planned as a future improvement.
+🛠️ Future Improvements
+- Upload profile photos and identity images to cloud storage.
+- Add technician sorting by rating.
+- Complete automated Flutter tests.
+- Add push notifications and an admin review screen.
+- Conduct usability testing with real customers and technicians.
+- Expand service categories and explore in-app payments.
+🔗 Project Resources
+<div align="center">
+
+</div>🙏 Acknowledgements
+We sincerely thank Eng. Salma Yehia, Information Technology College (ITC), and the Digital Egypt Pioneers Initiative (DEPI) for their guidance and support throughout this graduation project.
+<div align="center">Built with care by Team 3
+
+DEPI Round 5 · Cross Platform Mobile App Development · December 2026
+
+Eslahak — Making home maintenance easier.
+</div>
