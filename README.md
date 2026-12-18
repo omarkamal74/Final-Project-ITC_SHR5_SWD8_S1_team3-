@@ -173,5 +173,5 @@
 
 ### 7.4 Links
 - **Figma Design:** https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1
-- **Demo Video:** Screen Record.mp4 شاشة في Figma (29 عميل، 26 فني)
+- **Demo Video:** [Screen Record.mp4 شاشة في Figma (29 عميل، 26 فني)](https://drive.google.com/file/d/1JZ5CF4Rmxub5MnrRbP4AbCD_6YGpLwTz/view?usp=sharing)
     
