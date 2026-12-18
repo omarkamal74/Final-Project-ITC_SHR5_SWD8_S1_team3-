@@ -1,121 +1,235 @@
-<div align="center"><img src="https://img.shields.io/badge/ESLAHAK-Home%20Maintenance-176B70?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Eslahak logo" />Eslahak
-Home Maintenance Services & Technician Booking App
-Find trusted technicians. Agree on the details. Follow every order.
-
-
-
-
-
-
-
-DEPI Graduation Project · Round 5 · Team 3
-</div>✦ About the Project
-Eslahak is a cross-platform mobile application designed to make home maintenance easier and more reliable in Egypt. It connects customers with home-maintenance technicians through one platform where customers can discover technicians, request services, discuss the job, agree on price and appointment, and follow the order until completion.
-
-The application provides two connected experiences:
-- Customer App — Find technicians, request services, communicate, and track orders.
-- Technician App — Manage a technician profile, receive requests, submit offers, and update job progress.
-◈ The Challenge
-Finding a reliable technician can depend on personal recommendations. Customers may not know who is available, how much a service will cost, or what is happening after submitting a request. Technicians also need a clear way to organise and follow customer requests.
-◈ What Eslahak Provides
-Eslahak brings the process into one place:
-Discover	Request	Agree	Track
-Find a suitable technician	Describe the maintenance issue	Confirm price and appointment	Follow the order status
-✦ Main Features
-- Account Management — Customer sign-up and sign-in using email or Google.
-- Technician Registration — Submit technician information for account review.
-- Service Categories — Browse eight home-maintenance service categories.
-- Search & Filters — Find technicians by service and area, with price sorting.
-- Technician Profiles — View profile information, ratings, and customer reviews.
-- Service Requests — Submit the problem description and visit details.
-- In-App Chat — Communicate after the technician accepts the request.
-- Price Proposals — Technician suggests price, duration, and appointment; customer can approve or reject.
-- Order Tracking — Follow status updates through the service lifecycle.
-- Completion & Reviews — Confirm the completed service and rate the technician.
-- Notifications & Support — Receive in-app updates and send support messages.
-⟡ Application Design
-The project design includes 55 Figma screens:
-Customer Experience	Technician Experience
-29 screens	26 screens
-The interface is designed in Arabic with a right-to-left layout, a consistent visual system, Cairo typography, Tabler icons, rounded components, and a teal primary color.
-<div align="center">
-</div>⚙️ Tech Stack
-Layer	Tools
-Mobile Development	Flutter, Dart
-State Management	flutter_bloc (Cubit)
-Authentication	Firebase Authentication, Google Sign-In
-Cloud Database	Cloud Firestore
-UI & Typography	Material UI, Google Fonts (Cairo)
-Icons	Tabler Icons
-Device Features	image_picker, firebase_messaging
-UI/UX & Prototype	Figma, HTML
-⌘ Architecture
-The application follows a layered structure to keep the code organised and easier to maintain.
-Presentation Layer
-       │
-       ▼
-State Management
-   Cubit / flutter_bloc
-       │
-       ▼
-Services & Repository
-       │
-       ▼
-Firebase
-(Authentication · Cloud Firestore)
-- Presentation: Screens and reusable widgets for customers and technicians.
-- State Management: Cubits handle application state and screen updates.
-- Services & Repository: Handle authentication, requests, and data operations.
-- Firebase: Provides authentication and real-time cloud data.
-👥 Team
-<div align="center">Member	Name	Responsibility
-User 3	Omar Kamal Abdelhamid	Team Leader · Lists & Account Screens
-User 1	Nour Elsayed Mosleh	Design System & Final Integration
-User 2	Ahd Elsaid Mahmoud	Order Details & Tracking
-User 4	Mohamed Attia Mohamed	Technician Onboarding & Requests
-User 5	Ahmed Osama Sabry	Agreement & Job Execution
-Supervised by Eng. Salma Yehia
-</div>🚀 Getting Started
-Requirements
-Before running the project, make sure you have:
-- Flutter SDK installed.
-- Dart SDK (included with Flutter).
-- Android Studio or Visual Studio Code.
-- A configured Firebase project.
-Installation
-1. Clone the repository
-git clone <REPOSITORY_URL>
-2. Open the project folder
-cd <PROJECT_DIRECTORY>
-3. Install packages
-flutter pub get
-4. Configure Firebase
-
-Set up Firebase for your target platform and add the required configuration files. Follow the official FlutterFire documentation.
-
-5. Run the application
-flutter run
-Important: Firebase configuration is required for authentication and Firestore features. Never publish private keys or sensitive credentials in a public repository.
-
-🧪 Testing
-The project booklet documents 15 prototype flow checks, all of which passed. These checks covered registration, technician approval, service requests, privacy, order flow, proposals, completion, ratings, and exception handling.
-
-Automated Flutter application tests are planned as a future improvement.
-🛠️ Future Improvements
-- Upload profile photos and identity images to cloud storage.
-- Add technician sorting by rating.
-- Complete automated Flutter tests.
-- Add push notifications and an admin review screen.
-- Conduct usability testing with real customers and technicians.
-- Expand service categories and explore in-app payments.
-🔗 Project Resources
 <div align="center">
 
-</div>🙏 Acknowledgements
-We sincerely thank Eng. Salma Yehia, Information Technology College (ITC), and the Digital Egypt Pioneers Initiative (DEPI) for their guidance and support throughout this graduation project.
-<div align="center">Built with care by Team 3
+<img src="https://img.shields.io/badge/ESLAHAK-إصلاحك-195B66?style=for-the-badge&logo=flutter&logoColor=white" alt="Eslahak" />
 
-DEPI Round 5 · Cross Platform Mobile App Development · December 2026
+# Eslahak | إصلاحك
+### تطبيق حجز خدمات الصيانة المنزلية وربط العملاء بالفنيين في مصر
 
-Eslahak — Making home maintenance easier.
+تطبيق متكامل مبني بـ **Flutter** و **Firebase** يجمع العميل والفني في منصة واحدة باللغة العربية، لضمان وضوح السعر والموعد قبل الزيارة، ومتابعة حالة الطلب لحظة بلحظة.
+
+<br />
+
+[![Flutter](https://img.shields.io/badge/Framework-Flutter%20(Dart)-195B66?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Firebase](https://img.shields.io/badge/Backend-Firebase%20Auth%20%7C%20Firestore-236E7A?style=flat-square&logo=firebase&logoColor=white)](https://firebase.google.com)
+[![State Management](https://img.shields.io/badge/State-flutter__bloc%20(Cubit)-2E8290?style=flat-square&logo=dart&logoColor=white)](https://pub.dev/packages/flutter_bloc)
+[![Figma](https://img.shields.io/badge/Design-55%20Screens%20in%20Figma-3B96A5?style=flat-square&logo=figma&logoColor=white)](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1)
+[![DEPI](https://img.shields.io/badge/Program-DEPI%20Round%205%20%7C%20ITC-16262D?style=flat-square)](https://depi.gov.eg)
+
+<br />
+
+[**تصميم Figma (55 شاشة)**](https://www.figma.com/design/LDTEg0YAVLm9BuatcOf7ru/ESLAHAK?node-id=0-1) &nbsp;|&nbsp; [**فيديو العرض التجريبي (Demo)**](https://drive.google.com/drive/folders/1sqIpnnuZLJTqIs5xCubtdLazZexWjyM?usp=sharing) &nbsp;|&nbsp; [**المستودع البرمجي (Repository)**](https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-)
+
 </div>
+
+---
+
+## 1. فكرة المشروع والمشكلة (Project Overview)
+
+### المشكلة (Problem Statement)
+عند حدوث عطل مفاجئ في المنزل، يضطر العميل غالباً للسؤال بين المعارف والجيران للحصول على رقم فني دون معرفة مستوى خبرته أو تقييمه، كما تظل التكلفة وموعد الوصول غير واضحين إلا بعد حضور الفني للمنزل. على الجانب الآخر، يفتقر الفني إلى أداة منظمة لإدارة طلباته، توثيق الاتفاقات، أو بناء سجل تقييمات يعزز ثقة العملاء الجدد.
+
+### الحل المقترح (Our Solution)
+يقدم تطبيق **إصلاحك (Eslahak)** تجربة موحدة بواجهتين مترابطتين (واجهة للعميل وواجهة للفني) مدعومة بنظام مراجعة لتوثيق حسابات الفنيين:
+1. **الاختيار والمقارنة:** يختار العميل التخصص المطلوب ويقارن بين الفنيين المتاحين في منطقته حسب التقييم والسعر وسنوات الخبرة.
+2. **حماية الخصوصية:** يرسل العميل تفاصيل المشكلة، ولا يظهر عنوانه التفصيلي للفني إلا بعد قبول الفني للطلب.
+3. **الاتفاق الموثق:** تُفتح محادثة فورية بين الطرفين، ويرسل الفني عرضاً رسمياً بالسعر ومدة التنفيذ وموعد الزيارة ليتم اعتماده من العميل قبل البدء.
+4. **التتبع والتقييم:** يتابع الطرفان حالة الطلب عبر خط زمني واضح حتى تأكيد إتمام الخدمة وإضافة التقييم.
+
+### أرقام وإنجازات المشروع (Key Metrics)
+
+| المؤشر | القيمة | التفاصيل |
+| :--- | :---: | :--- |
+| **الشاشات المصممة** | **55 شاشة** | 29 شاشة للعميل (`C01–C29`) و26 شاشة للفني (`T01–T26`) على Figma |
+| **أطراف النظام** | **3 أدوار** | العميل (Customer)، الفني (Technician)، ومراجع الحسابات (Reviewer) |
+| **التخصصات المتاحة** | **8 أقسام** | تكييف وتبريد، سباكة، كهرباء، نجارة، نقاشة ودهانات، أجهزة منزلية، تنظيف، خدمات أخرى |
+| **التغطية الجغرافية** | **27 محافظة** | إمكانية التصفية والبحث حسب المحافظة والمدينة التي يغطيها الفني |
+| **اختبارات التدفق** | **15 / 15** | اجتياز جميع سيناريوهات الاختبار الأساسية والاستثنائية بنجاح |
+
+---
+
+## 2. دراسة السوق والمستخدمين (Market & User Research)
+
+### تحليل المنافسين (Competitor Analysis)
+
+| التطبيق | أبرز المميزات | نقاط القصور | ميزة **إصلاحك (Eslahak)** |
+| :--- | :--- | :--- | :--- |
+| **FilKhedma** | فنيون مفحوصون، أسعار محددة مسبقاً، وضمان شهر | لا يتيح للعميل اختيار فني بعينه بناءً على ملفه الشخصي | حرية اختيار الفني ومقارنة التقييمات والأسعار والخبرة مباشرة |
+| **Fixxil** | تقديم عروض أسعار ومحادثة داخلية بعد القبول | الواجهة متاحة باللغة الإنجليزية فقط | واجهة عربية بالكامل (`RTL`) مع خط زمني واضح لمراحل التنفيذ |
+| **Taskty** | تنوع كبير في الخدمات المنزلية وتغطية القاهرة الكبرى | غياب نظام تقييمات ومراجعات مفصل لكل فني | عرض التقييمات، عدد الطلبات المكتملة، والاتفاق الرسمي على السعر والوقت |
+
+### الفئات المستهدفة (Target Personas)
+
+| الشخصية | الدور | الأهداف الرئيسية | المشكلات التي يحلها التطبيق |
+| :--- | :--- | :--- | :--- |
+| **منى (34 عاماً)** | عميلة (موظفة) | إصلاح العطل في نفس اليوم، معرفة التكلفة مسبقاً، والشعور بالأمان | الاعتماد على ترشيحات عشوائية، تغيّر السعر بعد العمل، وعدم معرفة موعد الوصول |
+| **حسن (40 عاماً)** | فني كهرباء | الحصول على طلبات منتظمة في نطاقه الجغرافي وبناء سمعة موثوقة | عدم وضوح وصف المشكلة عبر الهاتف، الخلافات حول السعر، ونسيان المواعيد |
+| **فريق المراجعة** | مراجع حسابات | التحقق من هوية الفنيين الجدد ومعالجة بلاغات المشكلات | ضمان ظهور الفنيين المعتمدين فقط لحماية المستخدمين |
+
+---
+
+## 3. المميزات والمتطلبات الوظيفية (Features & Requirements)
+
+### المتطلبات الوظيفية (Functional Requirements)
+
+| الكود | الوظيفة | الوصف التفصيلي | الأولوية |
+| :---: | :--- | :--- | :---: |
+| **FR-01** | تسجيل حساب العميل | إنشاء حساب وتسجيل الدخول بالبريد الإلكتروني أو حساب Google مع إمكانية استعادة كلمة المرور | Must Have |
+| **FR-02** | تسجيل حساب الفني | إدخال البيانات الشخصية، التخصص، سعر الساعة/المعاينة، المدن المغطاة، وصور البطاقة (وجه وظهر) | Must Have |
+| **FR-03** | مراجعة حسابات الفنيين | بقاء الحساب قيد المراجعة (`Pending`) حتى يتم قبوله أو رفضه مع توضيح سبب الرفض وإتاحة إعادة التقديم | Must Have |
+| **FR-04** | البحث والتصفية | استعراض الفنيين حسب التخصص والمحافظة/المدينة، والترتيب حسب أقل سعر | Must Have |
+| **FR-05** | ملف الفني الشخصي | عرض نبذة عن الفني، التقييم العام، عدد الطلبات المكتملة، سنوات الخبرة، ومراجعات العملاء | Must Have |
+| **FR-06** | إرسال طلب خدمة | كتابة وصف المشكلة، إرفاق صور اختيارية، وتحديد العنوان والتاريخ ووقت الزيارة المناسب | Must Have |
+| **FR-07** | قبول أو رفض الطلب | يراجع الفني تفاصيل الطلب (دون رؤية العنوان التفصيلي) ويقرر القبول أو الرفض مع ذكر السبب | Must Have |
+| **FR-08** | المحادثة الفورية | فتح قناة شات لحظية (`Real-time Chat`) بين العميل والفني بمجرد قبول الطلب | Must Have |
+| **FR-09** | عرض الاتفاق واعتماده | يرسل الفني عرضاً يشمل السعر النهائي ومدة العمل والموعد، ويقوم العميل بالموافقة أو الرفض | Must Have |
+| **FR-10** | تتبع حالة الطلب | تحديث مراحل تنفيذ الطلب لحظياً لدى الطرفين من الإرسال وحتى الوصول والانتهاء | Must Have |
+| **FR-11** | تأكيد الإتمام والتقييم | يؤكد العميل انتهاء الخدمة ويضيف تقييماً بالنجوم وتعليقاً يُحدّث متوسط تقييم الفني تلقائياً | Should Have |
+| **FR-12** | الإشعارات والدعم | إشعارات داخلية لكل تحديث، إمكانية إلغاء الطلب، التحكم في حالة تواجد الفني، ونموذج للدعم الفني | Must Have |
+
+### المتطلبات غير الوظيفية (Non-Functional Requirements)
+
+| الكود | المعيار | التطبيق داخل المشروع |
+| :---: | :--- | :--- |
+| **NFR-01** | **سهولة الاستخدام (Usability)** | تصميم عربي متكامل باتجاه من اليمين إلى اليسار (`RTL`) مع ألوان واضحة لتمييز حالات الطلب |
+| **NFR-02** | **الاتساق البصري (Consistency)** | الاعتماد على نظام تصميم موحد (`Design System`) يشمل الألوان، الخطوط، الأيقونات، والمكونات المشتركة |
+| **NFR-03** | **الخصوصية (Privacy)** | إخفاء العنوان التفصيلي للعميل عن الفني تماماً حتى يوافق الفني على قبول الطلب |
+| **NFR-04** | **الموثوقية (Trust)** | عدم ظهور أي فني في قوائم البحث للعملاء قبل مراجعة بياناته وبطاقته الشخصية واعتماد حسابه |
+| **NFR-05** | **تعدد المنصات (Portability)** | كود برمجي موحد باستخدام `Flutter` يعمل بكفاءة على نظامي Android و iOS |
+| **NFR-06** | **قابلية الصيانة (Maintainability)** | ترقيم الشاشات بوضوح (`C01–C29` و `T01–T26`) وبناء الواجهات من عناصر قابلة لإعادة الاستخدام |
+
+---
+
+## 4. نظام التصميم (UI/UX Design System)
+
+تم تصميم جميع الشاشات على أداة **Figma** مع مراعاة البساطة ووضوح العناصر وسهولة الوصول:
+
+| العنصر التصميمي | المواصفات المعتمدة |
+| :--- | :--- |
+| **اللون الأساسي (Primary)** | `#195B66` (درجة Teal داكنة تعكس الثقة والاحترافية) |
+| **لون الخلفية (Background)** | `#F6F9F9` (خلفية هادئة ومريحة للعين مع بطاقات بيضاء بحواف دائرية) |
+| **لون النصوص (Typography Color)** | `#16262D` (تباين عالٍ لضمان سهولة القراءة) |
+| **الخط المستخدم (Font Family)** | خط **Cairo** بأوزانه المختلفة (`Regular`, `SemiBold`, `Bold`) |
+| **الأيقونات (Iconography)** | مكتبة **Tabler Icons** بنمط الخطوط الخارجية (`Outline Style`) |
+| **المكونات (UI Components)** | شريط تنقل سفلي، بطاقات فنيين، شارات حالة (`Status Chips`)، خط زمني للطلب (`Timeline`)، ونوافذ سفلية (`Bottom Sheets`) |
+
+---
+
+## 5. المعمارية البرمجية والتقنيات (Architecture & Tech Stack)
+
+### التقنيات والمكتبات المستخدمة (Tech Stack)
+
+| الطبقة / التصنيف | التقنية / الحزمة | الدور في التطبيق |
+| :--- | :--- | :--- |
+| **Framework & Language** | `Flutter` & `Dart` | بناء واجهات التطبيق ومنطق العمل لكلا النظامين Android و iOS |
+| **State Management** | `flutter_bloc` (`Cubit`) | فصل منطق الحالة عن الواجهات باستخدام `GovernorateCubit` و `StreamListCubit` |
+| **Authentication** | `Firebase Auth` & `Google Sign-In` | إدارة تسجيل الدخول بالبريد الإلكتروني، حسابات Google، واستعادة كلمة المرور |
+| **Cloud Database** | `Cloud Firestore` | تخزين البيانات والمزامنة اللحظية (`Streams`) واستخدام `Transactions` لترقيم الطلبات |
+| **Device & UI Packages** | `image_picker`, `google_fonts`, `firebase_messaging`, `fluttertoast` | اختيار الصور، تحميل خط Cairo، أذونات الإشعارات، والتنبيهات السريعة |
+| **Design & Version Control** | `Figma`, `Git`, `GitHub` | تصميم النماذج الأولية وإدارة الكود المصدري والتعاون بين أعضاء الفريق |
+
+### الطبقات البرمجية (Layered Architecture)
+
+يعتمد التطبيق على تقسيم الطبقات لضمان سهولة التطوير وتتبع البيانات:
+1. **Presentation Layer:** الشاشات والمكونات الرسومية للعميل والفني مع دعم كامل لاتجاه `RTL` وخط `Cairo`.
+2. **State Management Layer:** إدارة الحالات عبر `Cubit` (مثل `StreamListCubit` لتوحيد التعامل مع القوائم الحية القادمة من Firestore).
+3. **Repository & Services Layer:** طبقة الوساطة وتشمل `DataRepository`، `RequestsService`، `Authmanagement`، و `Firebasemanagement`.
+4. **External & Backend Layer:** خدمات `Firebase Authentication` و `Cloud Firestore` ومزايا الجهاز.
+
+### هيكل قاعدة البيانات (Cloud Firestore Data Model)
+
+| المجموعة (`Collection`) | الحقول الأساسية (`Fields`) | المجموعات الفرعية (`Subcollections`) والوظيفة |
+| :--- | :--- | :--- |
+| **`users`** | `uid (PK)`, `name`, `phone`, `email`, `governorate`, `city` | `notifications` — تخزين بيانات العملاء وإشعاراتهم |
+| **`technicians`** | `uid (PK)`, `name`, `phone`, `email`, `specialization`, `price`, `governorate`, `cities`, `status`, `available`, `ratingSum`, `ratingCount` | `reviews`, `notifications` — بيانات الفنيين وحالة الاعتماد والتقييمات |
+| **`Requests`** | `id (PK)`, `client_id`, `technician_id`, `requestNumber`, `problemDescription`, `address`, `visit date/time`, `status`, `proposal`, `agreedPrice`, `rating`, `review` | إدارة دورة حياة الطلب بالكامل من الإرسال حتى الإغلاق |
+| **`chats`** | `id (= request_id)`, `client_id`, `technician_id`, `lastMessage` | `messages` — حفظ المحادثات الفورية المرتبطة بكل طلب |
+| **`Counters`** | `Requests`, `lastNumber` | توليد أرقام تسلسلية دقيقة للطلبات باستخدام `Firestore Transaction` |
+| **`support_messages`** | بيانات المرسل، نص المشكلة، ورقم الطلب | استقبال بلاغات المستخدمين ورسائل الدعم الفني |
+
+---
+
+## 6. دورة حياة الطلب (Order Status Lifecycle)
+
+يمر كل طلب بسلسلة حالات محددة في `Cloud Firestore` تظهر بشكل متزامن عند العميل والفني:
+
+| الحالة (`Status`) | المعنى في النظام | الإجراء التالي المطلوب |
+| :--- | :--- | :--- |
+| **`pending`** | تم إرسال الطلب من العميل وفي انتظار رد الفني | يقوم الفني بمراجعة المشكلة ثم قبول الطلب أو الاعتذار عنه |
+| **`accepted`** | وافق الفني على الطلب، فُتحت المحادثة وظهر العنوان الكامل | يتفق الطرفان في الشات ثم يرسل الفني عرض السعر والموعد |
+| **`proposed`** | أرسل الفني مقترح الاتفاق (السعر، المدة، وتاريخ الزيارة) | يراجع العميل المقترح ويضغط على موافقة أو رفض |
+| **`on_the_way`** | تم تثبيت الاتفاق والفني في طريقه لتنفيذ الخدمة | يتوجه الفني للمنزل وينجز العمل المطلوب |
+| **`tech_done`** | أبلغ الفني عبر التطبيق بأنه أتم العمل | يقوم العميل بمراجعة العمل وتأكيد الاستلام |
+| **`completed / rated`** | أكد العميل إتمام الخدمة وقام بتقييم الفني | إغلاق الطلب وإضافة التقييم لملف الفني |
+| **`declined / cancelled`** | تم رفض الطلب من الفني أو إلغاؤه من العميل | إغلاق الطلب مع إتاحة إرسال طلب جديد لفني آخر |
+
+---
+
+## 7. الاختبارات والنتائج (Testing & Quality Assurance)
+
+### استراتيجية الاختبار (Testing Strategy)
+
+| مستوى الاختبار | الأداة المستخدمة | نطاق الفحص | الحالة الحالية |
+| :--- | :--- | :--- | :---: |
+| **Prototype Flow Checks** | `Playwright Script` | اختبار جميع التدفقات الأساسية والاستثنائية من التسجيل حتى التقييم | **15 / 15 ناجح** |
+| **Visual & RTL Check** | `Screen Captures` | التحقق من تناسق الواجهات العربية وحالات الشاشات المختلفة | **مكتمل** |
+| **App Manual Testing** | `Device / Emulator` | اختبار تدفقات تطبيق Flutter الفعلي على المحاكي والأجهزة | **قيد التأكيد** |
+| **Automated App Tests** | `flutter_test` | كتابة اختبارات الوحدات والواجهات البرمجية | **المرحلة القادمة** |
+
+### ملخص حالات الاختبار المنفذة (15 Test Cases)
+
+| # | المجال | سيناريو الاختبار | النتيجة |
+| :---: | :--- | :--- | :---: |
+| 1 | التصفح | تصفية الفنيين حسب التخصص تعرض فنيي هذا القسم فقط | Pass |
+| 2 | نموذج الطلب | منع إرسال الطلب في حال ترك وصف المشكلة أو العنوان فارغاً | Pass |
+| 3 | نموذج الطلب | إنشاء الطلب بنجاح وإرسال إشعار فوري للفني المختار | Pass |
+| 4 | الخصوصية | إخفاء العنوان التفصيلي عن الفني قبل موافقته على الطلب | Pass |
+| 5 | تدفق الطلب | قبول الفني للطلب يفتح نافذة المحادثة للطرفين تلقائياً | Pass |
+| 6 | تدفق الطلب | موافقة العميل على العرض تحفظ السعر والموعد المتفق عليه | Pass |
+| 7 | تدفق الطلب | تأكيد العميل لانتهاء الخدمة يغلق الطلب بنجاح | Pass |
+| 8 | التقييم | إضافة تقييم جديد يُحدّث إجمالي عدد التقييمات ومتوسطها للفني | Pass |
+| 9 | الاستثناءات | تسجيل رفض الفني للطلب مع حفظ سبب الرفض | Pass |
+| 10 | الاستثناءات | إمكانية إلغاء العميل للطلب طالما لا يزال في حالة الانتظار (`pending`) | Pass |
+| 11 | الاستثناءات | الإبلاغ عن مشكلة يحوّل حالة الطلب للمراجعة (`disputed`) | Pass |
+| 12 | التسجيل | منع إتمام تسجيل الحساب قبل الموافقة على الشروط والأحكام | Pass |
+| 13 | التسجيل | تحويل حساب الفني الجديد إلى حالة المراجعة (`Under Review`) فور التسجيل | Pass |
+| 14 | التسجيل | عرض سبب الرفض للفني المرفوض مع إتاحة تعديل البيانات وإعادة التقديم | Pass |
+| 15 | التسجيل | اعتماد المراجع للطلب يفعّل حساب الفني ويسمح له باستقبال الطلبات | Pass |
+
+---
+
+## 8. التحديات والدروس المستفادة (Challenges & Lessons Learned)
+
+| التحدي | الأثر على سير العمل | الحل الذي تم تطبيقه |
+| :--- | :--- | :--- |
+| **تباين أسلوب التصميم بين 5 مطورين** | اختلاف شكل الأزرار والبطاقات بين الشاشات في البداية | اعتماد نظام ألوان وخطوط ومكونات موحدة (`Design System`) قبل بدء البرمجة |
+| **اعتماد الشاشات على مكونات مشتركة** | احتمالية توقف العمل في انتظار انتهاء الأجزاء المشتركة | استخدام مكونات مؤقتة (`Placeholders`) واستبدالها بالمكونات النهائية عند اكتمالها |
+| **تزامن البيانات بين العميل والفني** | احتمالية ظهور حالات مختلفة لنفس الطلب عند الطرفين | الاعتماد على وثيقة طلب واحدة في `Firestore` يقرأ منها الطرفان لحظياً |
+| **تضخم ملفات الكود وصعوبة التتبع** | استغراق وقت أطول للوصول إلى الملفات وتعديلها | أخذ نسخة احتياطية وإعادة هيكلة مجلد `lib` وتقسيمه بشكل منظم |
+
+---
+
+## 9. التطوير المستقبلي (Future Roadmap)
+
+| المرحلة | المستهدفات التقنية والوظيفية |
+| :--- | :--- |
+| **المدى القريب (Short Term)** | تفعيل رفع صور الأعطال وصور البطاقة الشخصية على `Cloud Storage`، تفعيل الترتيب حسب التقييم، وكتابة اختبارات `flutter_test` |
+| **تطوير المنتج (Product)** | تفعيل الإشعارات الفورية (`Push Notifications`) وبناء لوحة تحكم (`Admin Dashboard`) لمراجعة حسابات الفنيين |
+| **التوسع (Scale)** | إضافة تخصصات صيانة جديدة وإجراء اختبارات قابلية الاستخدام (`Usability Testing`) مع مستخدمين حقيقيين |
+| **الأعمال (Business)** | دمج بوابات الدفع الإلكتروني داخل التطبيق وتطبيق نظام عمولة على الطلبات المكتملة |
+
+---
+
+## 10. التشغيل المحلي (Getting Started)
+
+```bash
+# 1. استنساخ المستودع (Clone Repository)
+git clone [https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-.git](https://github.com/omarkamal74/Final-Project-ITC-SHR5-SWD8-S1-team3-.git)
+
+# 2. الدخول إلى مجلد المشروع
+cd Final-Project-ITC-SHR5-SWD8-S1-team3-
+
+# 3. تثبيت الحزم والمكتبات
+flutter pub get
+
+# 4. تشغيل التطبيق
+flutter run
